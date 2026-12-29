@@ -12,27 +12,27 @@ export const projects = [
   {
     id:'agent', category:'AI & Infrastructure', title:'AI-assisted infrastructure provisioning',
     description:'An architecture-to-infrastructure workflow that translates requirements into validated, reusable Terraform and CloudFormation configurations.',
-    metric:'10+ AWS environments', tags:['Terraform','AWS','Kiro','REST APIs'],
+    metric:'~60% less manual effort', tags:['Terraform','AWS','Kiro','REST APIs'],
     steps:['Requirements','AI orchestration','Golden modules','Validation'],
-    details:'Integrated helper scripts and REST APIs to coordinate validation, configuration and orchestration. The workflow applies standardized modules and patterns, reducing provisioning time from hours to minutes and accelerating reviews.',
-    outcome:'Used for real project provisioning across 10+ AWS environments.',
+    details:'Integrated helper scripts and REST APIs to coordinate validation, configuration and orchestration. The workflow applies standardized modules and automated validation, reducing manual provisioning effort by an estimated 60%.',
+    outcome:'Used across 10+ AWS environments, with estimated manual effort savings of 60%.',
     icon:'sparkles'
   },
   {
     id:'modules', category:'Infrastructure as Code', title:'Reusable Terraform golden modules',
     description:'Designed standardized infrastructure modules and architecture-driven templates to deliver consistent, maintainable AWS environments.',
-    metric:'Reusable by design', tags:['Terraform','AWS','VPC','IAM'], steps:['Architecture','Module selection','Plan','Deploy'],
-    details:'Built end-to-end infrastructure configurations using modular patterns. Configured core networking components such as subnets, route tables and security groups to support secure, scalable application environments.',
-    outcome:'Improved consistency, scalability and maintainability across environments.',
+    metric:'10+ golden modules', tags:['Terraform','AWS','VPC','IAM'], steps:['Architecture','Module selection','Plan','Deploy'],
+    details:'Developed 10+ reusable Terraform golden modules and managed infrastructure across 30+ AWS accounts and environments. Configured VPC, subnets, route tables, security groups and IAM using standardized patterns.',
+    outcome:'Standardized infrastructure delivery across 30+ AWS accounts and environments.',
     icon:'layers'
   },
   {
     id:'delivery', category:'Continuous Delivery', title:'Enterprise CI/CD automation',
     description:'Automated database releases, Amazon MWAA DAG synchronization and application deployments across development, QA and production.',
-    metric:'6+ enterprise applications', tags:['Jenkins','GitHub Actions','MWAA','SQL'],
+    metric:'20+ CI/CD pipelines', tags:['Jenkins','GitHub Actions','MWAA','SQL'],
     steps:['Commit','Build & checks','Deploy','Monitor'],
-    details:'Implemented automated pipelines with Terraform, Jenkins and GitHub Actions; partnered with development, QA and platform teams to coordinate production releases and incident prevention.',
-    outcome:'Managed production deployments for 6+ enterprise applications.',
+    details:'Managed 20+ Jenkins and GitHub Actions pipelines for infrastructure, database and application deployments. Supported the Amazon MWAA upgrade from 2.5.1 to 2.10.3 and automated DAG synchronization to S3.',
+    outcome:'5+ monthly production deployments across 6+ enterprise applications.',
     icon:'workflow'
   },
   {
@@ -43,6 +43,24 @@ export const projects = [
     details:'Developed Ansible playbooks to automate start/stop routines for non-production environments, reducing unnecessary resource runtime while maintaining operational workflows.',
     outcome:'Approximately $500 per month in reduced cloud infrastructure costs.',
     icon:'chart'
+  },
+  {
+    id:'security', category:'DevSecOps', title:'AWS security & vulnerability remediation',
+    description:'Strengthened AWS infrastructure security by remediating findings across services and configuration baselines.',
+    metric:'150+ vulnerabilities remediated', tags:['AWS','IAM','Security Hub','S3','ECS','Redshift'],
+    steps:['Assess','Prioritize','Remediate','Validate'],
+    details:'Remediated findings involving S3 bucket policies, least-privilege IAM, ECS read-only root filesystems, Redshift TLS enforcement and RDS parameter groups; supported Security Hub remediation.',
+    outcome:'Remediated more than 150 security vulnerabilities.',
+    icon:'shield'
+  },
+  {
+    id:'migration', category:'Platform Engineering', title:'GitHub Cloud repository migration',
+    description:'Supported the transition of repositories from GitHub Enterprise to GitHub Cloud and coordinated governance activities.',
+    metric:'30+ repositories migrated', tags:['GitHub Enterprise','GitHub Cloud','Git','Governance'],
+    steps:['Plan','Coordinate','Migrate','Verify'],
+    details:'Coordinated repository migration activities with the platform and application teams, supporting repository governance during the transition.',
+    outcome:'Supported migration of 30+ repositories to GitHub Cloud.',
+    icon:'workflow'
   }
 ];
 

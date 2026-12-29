@@ -10,7 +10,7 @@ const resume = import.meta.env.BASE_URL + 'Artham-Nikhil-Resume.pdf';
 const commands = [
   {cmd:'whoami', lines:[['name','Artham Nikhil'],['role','Cloud DevOps Engineer'],['location','Hyderabad, India']]},
   {cmd:'cat stack.yaml', lines:[['cloud','AWS'],['iac','Terraform · Ansible'],['ci_cd','Jenkins · GitHub Actions'],['containers','Docker · Kubernetes']]},
-  {cmd:'terraform impact', lines:[['environments','10+ AWS environments'],['deployments','6+ enterprise applications'],['cost_savings','~$500 / month']]}
+  {cmd:'terraform impact', lines:[['environments','30+ AWS accounts & environments'],['modules','10+ golden modules'],['effort_saved','~60% manual effort'],['cost_savings','~$500 / month']]}
 ];
 const pipeline = [
  {label:'Source', icon:GitBranch, detail:'Git-based changes and infrastructure requirements.'},
@@ -60,17 +60,17 @@ function App(){
   </div>
  </section>
  <div className="metrics shell">
-  {[['2.9+','Years of DevOps experience','Since February 2024'],['10+','AWS environments','AI-assisted provisioning'],['6+','Enterprise applications','Production deployments'],['~$500','Monthly savings','Resource scheduling']].map(([n,label,detail])=><div className="metric" key={label}><strong>{n}</strong><span>{label}</span><small>{detail}</small></div>)}
+  {[['30+','AWS accounts & environments','Infrastructure management'],['10+','Terraform golden modules','Reusable infrastructure as code'],['20+','CI/CD pipelines','Jenkins & GitHub Actions'],['5+','Monthly production deployments','Across 6+ enterprise applications'],['150+','Vulnerabilities remediated','AWS security & DevSecOps'],['30+','Repositories migrated','GitHub Enterprise to Cloud'],['~60%','Manual effort reduced','AI-assisted provisioning'],['~$500','Monthly cost savings','Resource scheduling']].map(([n,label,detail])=><div className="metric" key={label}><strong>{n}</strong><span>{label}</span><small>{detail}</small></div>)}
  </div>
  <section id="about" className="section shell about">
   <div><div className="eyebrow"><span/> ABOUT ME</div><h2>Automation first.<br/>Reliability always.</h2></div>
-  <div className="about-text"><p>I specialize in AWS infrastructure, Infrastructure as Code, and CI/CD. I build reusable modules and architecture-driven workflows that make provisioning more consistent, reduce manual work, and help teams deliver confidently.</p><p>At Accenture, I work across development, QA and production, combining Terraform, orchestration, monitoring and AI-assisted tooling to improve delivery and operational reliability.</p><div className="about-education"><Award size={20}/><div><strong>Bachelor of Technology</strong><span>CMR Institute of Technology · 2019 – 2023</span></div></div></div>
+  <div className="about-text"><p>I specialize in AWS infrastructure, Infrastructure as Code, and CI/CD. I build reusable modules and architecture-driven workflows that make provisioning more consistent, reduce manual work, and help teams deliver confidently.</p><p>At Accenture since February 2024, I support a US healthcare client across development, QA and production, combining Terraform, CI/CD, cloud security, monitoring and AI-assisted automation.</p><div className="about-education"><Award size={20}/><div><strong>Bachelor of Technology</strong><span>CMR Institute of Technology · 2019 – 2023</span></div></div></div>
  </section>
  <section id="experience" className="section shell">
   <SectionHeading overline="CAREER" title="Experience" subtitle="Practical engineering across infrastructure, delivery and cloud operations."/>
   <div className="experience-card"><div className="experience-header"><div className="company-icon"><span>accenture</span><span className="accenture-chevron">›</span></div><div><h3>Cloud DevOps Engineer</h3><span className="muted">Accenture · Hyderabad, India</span></div><span className="date-pill"><Clock size={14}/> Feb 2024 – Present</span></div>
   <div className="experience-grid">
-  {[['Infrastructure engineering','Designed and delivered AWS infrastructure with reusable Terraform modules, standardized templates and secure VPC configurations.',Layers3],['AI-assisted provisioning','Automated infrastructure generation and validation using AI agents, golden modules, helper scripts and REST APIs.',Sparkles],['Reliable delivery','Built CI/CD pipelines for application releases, database deployments and Airflow DAG synchronization.',Workflow],['Cloud operations','Implemented CloudWatch dashboards and alarms, led root cause analysis, and automated corrective measures.',Activity]].map(([t,d,I])=><div className="experience-item" key={t}><I size={21}/><div><h4>{t}</h4><p>{d}</p></div></div>)}
+  {[['Infrastructure engineering','Developed 10+ Terraform golden modules and managed infrastructure across 30+ AWS accounts and environments.',Layers3],['AI-assisted provisioning','Automated infrastructure generation and validation across 10+ AWS environments using Kiro, reusable modules, helper scripts and REST APIs; reduced estimated manual effort by 60%.',Sparkles],['Reliable delivery','Managed 20+ Jenkins and GitHub Actions pipelines and 5+ monthly production deployments across 6+ enterprise applications.',Workflow],['DevSecOps','Remediated 150+ security vulnerabilities across AWS infrastructure and configuration baselines.',ShieldCheck],['Cloud platform modernization','Supported 30+ GitHub Cloud repository migrations, an Amazon Linux 2023 migration, and the MWAA 2.5.1 to 2.10.3 upgrade.',GitBranch],['Cloud operations','Implemented CloudWatch dashboards, alarms and log monitoring; collaborated on troubleshooting and root cause analysis. Automated resource scheduling, saving about $500 per month.',Activity]].map(([t,d,I])=><div className="experience-item" key={t}><I size={21}/><div><h4>{t}</h4><p>{d}</p></div></div>)}
   </div></div>
  </section>
  <section id="projects" className="section shell">
