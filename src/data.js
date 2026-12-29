@@ -47,12 +47,18 @@ export const projects = [
 ];
 
 export const skillGroups = [
-  {name:'Cloud', icon:'cloud', skills:['AWS','Azure','EC2','VPC','IAM','S3','RDS','EKS','Lambda','ELB','ASG','ElastiCache','Glue','KMS','Secrets Manager','SNS','MWAA','Step Functions','Batch','API Gateway','CloudFront']},
-  {name:'IaC & Configuration', icon:'layers', skills:['Terraform','Ansible','Reusable modules','CloudFormation']},
-  {name:'CI/CD & Containers', icon:'workflow', skills:['Jenkins','GitHub Actions','Git','GitHub','Docker','Kubernetes']},
-  {name:'Observability', icon:'activity', skills:['Amazon CloudWatch','Grafana','Dashboards','Alarms','Root cause analysis']},
-  {name:'Scripting & Data', icon:'terminal', skills:['Linux','PowerShell','MySQL','PostgreSQL','Amazon Redshift']},
-  {name:'AI & Collaboration', icon:'sparkles', skills:['Kiro','GitHub Copilot','REST APIs','Jira','ServiceNow','Confluence']}
+  {"name":"Cloud Platforms","icon":"cloud","skills":["AWS","Azure"]},
+  {"name":"AWS Services","icon":"server","skills":["EC2","ECS","EKS","Lambda","S3","EFS","VPC","RDS","Aurora","DynamoDB","AWS Batch","Step Functions","EventBridge","SQS","SNS","Glue","DMS","CloudWatch","Athena","IAM","KMS","Secrets Manager","Systems Manager","ElastiCache","MWAA (Airflow)","Redshift","API Gateway","CloudFront","Route 53","Auto Scaling","CloudTrail","Security Hub","AWS Organizations","EBS"]},
+  {"name":"Infrastructure as Code","icon":"layers","skills":["Terraform","CloudFormation","Ansible","Terraform modules","Remote state & locking","Multi-account provisioning","Terraform workspaces","Terragrunt","Ansible Vault"]},
+  {"name":"Containers & Orchestration","icon":"container","skills":["Docker","Kubernetes","Amazon EKS","Amazon ECS","Helm","Docker Compose","Kubernetes RBAC","Ingress","Container troubleshooting"]},
+  {"name":"CI/CD & DevOps","icon":"workflow","skills":["GitHub Actions","AWS CodePipeline","AWS CodeBuild","Jenkins","Git","GitOps","JFrog Artifactory","Amazon ECR","Multibranch pipelines","Reusable workflows"]},
+  {"name":"Programming & Scripting","icon":"terminal","skills":["Python","Boto3","Bash","PowerShell","SQL","YAML","JSON","AWS CLI","REST APIs"]},
+  {"name":"Monitoring & Observability","icon":"activity","skills":["Amazon CloudWatch","Prometheus","Grafana","Alertmanager","CloudWatch Logs","Dashboards","Metric Alarms","Amazon Athena","CloudWatch Logs Insights"]},
+  {"name":"Security & Compliance","icon":"shield","skills":["IAM","AWS KMS","Secrets Manager","SSM Parameter Store","Prisma Cloud","SSL/TLS","Vulnerability remediation","S3 bucket policies","IAM policy management","Security Hub","HashiCorp Vault","Infrastructure security hardening","Encryption at rest & in transit"]},
+  {"name":"Networking","icon":"network","skills":["Amazon VPC","Public/private subnets","NAT Gateways","Security Groups","VPC Endpoints","ALB","NLB","CIDR","Route tables","Internet Gateway","NACL","VPC Peering","Transit Gateway","DNS","Route 53","PrivateLink"]},
+  {"name":"Databases","icon":"database","skills":["MySQL","PostgreSQL","Amazon Redshift","Amazon Aurora","DynamoDB"]},
+  {"name":"AI-Assisted Engineering","icon":"sparkles","skills":["Kiro","Claude","GitHub Copilot","AI agent development","Prompt engineering","MCP","AI-assisted IaC generation","Architecture-to-infrastructure automation","AI workflow orchestration"]},
+  {"name":"Operations & ITSM","icon":"operations","skills":["ServiceNow","Incident Management","Production Support","Linux","Cost optimization","Resource scheduling","Change management","High availability","Jira","Confluence","SRE practices"]}
 ];
 
 export const certs = [

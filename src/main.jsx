@@ -1,10 +1,10 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, MapPin, Cloud, Terminal, Layers3, Workflow, Sparkles, ChartNoAxesCombined, Activity, ChevronDown, Check, CheckCircle2, Copy, Menu, X, GitBranch, Box, ShieldCheck, Code2, Cpu, Clock, Award, ExternalLink, CircleDot} from 'lucide-react';
+import {ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, MapPin, Cloud, Terminal, Layers3, Workflow, Sparkles, ChartNoAxesCombined, Activity, ChevronDown, Check, CheckCircle2, Copy, Menu, X, GitBranch, Box, ShieldCheck, Code2, Cpu, Clock, Award, ExternalLink, CircleDot, Search, Server, Container, Network, Database, Wrench} from 'lucide-react';
 import {profile, projects, skillGroups, certs} from './data';
 import './styles.css';
 
-const icons = {cloud:Cloud, layers:Layers3, workflow:Workflow, sparkles:Sparkles, chart:ChartNoAxesCombined, activity:Activity, terminal:Terminal};
+const icons = {cloud:Cloud, layers:Layers3, workflow:Workflow, sparkles:Sparkles, chart:ChartNoAxesCombined, activity:Activity, terminal:Terminal, server:Server, container:Container, shield:ShieldCheck, network:Network, database:Database, operations:Wrench};
 const nav = [['About','about'],['Experience','experience'],['Projects','projects'],['Skills','skills'],['Certifications','certifications']];
 const resume = import.meta.env.BASE_URL + 'Artham-Nikhil-Resume.pdf';
 const commands = [
@@ -21,7 +21,7 @@ const pipeline = [
 function Icon({name,size=22,...props}){const Component=icons[name]||Box;return <Component size={size} {...props}/>}
 
 function App(){
- const [menu,setMenu]=useState(false), [active,setActive]=useState(''), [command,setCommand]=useState(0), [step,setStep]=useState(0), [expanded,setExpanded]=useState(null), [skill,setSkill]=useState('All'), [copied,setCopied]=useState(false);
+ const [menu,setMenu]=useState(false), [active,setActive]=useState(''), [command,setCommand]=useState(0), [step,setStep]=useState(0), [expanded,setExpanded]=useState(null), [copied,setCopied]=useState(false);
  const timer=useRef(null);
  useEffect(()=>{let observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)setActive(entry.target.id);});},{rootMargin:'-21% 0px -60% 0px'});document.querySelectorAll('main section[id]').forEach(x=>observer.observe(x));return ()=>{observer.disconnect();clearTimeout(timer.current)}},[]);
  const copyEmail=async()=>{try{await navigator.clipboard.writeText(profile.email);setCopied(true);clearTimeout(timer.current);timer.current=setTimeout(()=>setCopied(false),2500);}catch{window.location.href='mailto:'+profile.email}};
@@ -85,11 +85,7 @@ function App(){
     {expanded===p.id&&<div className="project-detail" id={'detail-'+p.id}><p>{p.details}</p><strong>{p.outcome}</strong></div>}
   </article>)}</div>
  </section>
- <section id="skills" className="section shell">
-  <SectionHeading overline="TOOLKIT" title="Built with the right tools." subtitle="Technologies I work with across the infrastructure and delivery lifecycle."/>
-  <div className="skill-filters" aria-label="Filter skills">{['All',...skillGroups.map(g=>g.name)].map(n=><button key={n} className={skill===n?'selected':''} onClick={()=>setSkill(n)} aria-pressed={skill===n}>{n}</button>)}</div>
-  <div className="skills-grid">{skillGroups.filter(g=>skill==='All'||skill===g.name).map(g=><article key={g.name} className="skill-card"><div className="skill-title"><Icon name={g.icon}/><h3>{g.name}</h3></div><div className="tags">{g.skills.map(s=><span key={s}>{s}</span>)}</div></article>)}</div>
- </section>
+ <SkillsSection/>
  <section id="certifications" className="section shell">
   <SectionHeading overline="CREDENTIALS" title="Certifications" subtitle="Cloud architecture and infrastructure as code."/>
   <div className="cert-grid">{certs.map(c=><article className="cert-card" key={c.name}><div className="cert-mark">{c.mark==='AWS'?<Cloud size={25}/>:<Layers3 size={25}/>}<span>{c.mark}</span></div><div><span className="cert-issuer">{c.issuer}</span><h3>{c.name}</h3><span className="muted">{c.code}</span></div></article>)}</div>
@@ -99,6 +95,33 @@ function App(){
  </main>
  <footer className="shell footer"><a href="#top" className="brand"><span className="brand-icon"><Terminal size={18}/></span>nikhil<span className="blue">.infra</span></a><span>© {new Date().getFullYear()} Artham Nikhil</span><a href="#top">Back to top ↑</a></footer>
  </>;
+}
+function SkillsSection(){
+ const [category,setCategory]=useState('All'), [search,setSearch]=useState('');
+ const term=search.trim().toLowerCase();
+ const visible=skillGroups
+   .filter(group=>category==='All'||group.name===category)
+   .map(group=>({...group,skills:term?group.skills.filter(skill=>skill.toLowerCase().includes(term)||group.name.toLowerCase().includes(term)):group.skills}))
+   .filter(group=>group.skills.length>0);
+ const filtering=category!=='All'||term!=='';
+ const reset=()=>{setSearch('');setCategory('All')};
+ return <section id="skills" className="section shell">
+   <SectionHeading overline="TOOLKIT" title="Technical skills" subtitle="Explore my cloud, infrastructure, automation and engineering toolkit."/>
+   <div className="skills-toolbar">
+     <label className="skill-search"><Search size={18} aria-hidden="true"/><input type="search" value={search} placeholder="Search skills, e.g. Terraform or Kubernetes" aria-label="Search technical skills" onChange={event=>setSearch(event.target.value)}/>{search&&<button type="button" aria-label="Clear skill search" onClick={()=>setSearch('')}><X size={17}/></button>}</label>
+     <span className="skill-group-count">{skillGroups.length} skill categories</span>
+   </div>
+   <div className="skill-filters skill-filters-desktop" aria-label="Filter technical skills">{['All',...skillGroups.map(group=>group.name)].map(name=><button type="button" key={name} className={category===name?'selected':''} onClick={()=>setCategory(name)} aria-pressed={category===name}>{name}</button>)}</div>
+   <label className="skill-filters-mobile">Category<select value={category} onChange={event=>setCategory(event.target.value)} aria-label="Filter skills by category">{['All',...skillGroups.map(group=>group.name)].map(name=><option key={name} value={name}>{name==='All'?'All categories':name}</option>)}</select></label>
+   {filtering&&<div className="skill-results"><span role="status">{visible.length} {visible.length===1?'category':'categories'} matching your filters</span><button type="button" onClick={reset}>Reset filters</button></div>}
+   {visible.length===0?<div className="skills-empty"><Search size={24}/><h3>No matching skills</h3><p>Try a different search or clear the category filter.</p><button type="button" className="button secondary" onClick={reset}>Show all skills</button></div>:
+     <div className={'skills-grid expanded-skills'+(visible.length===1?' single-skill-group':'')}>
+       {visible.map(group=><article key={group.name} className={'skill-card expanded-skill-card'+(group.name==='AWS Services'?' wide-skill-card':'')}>
+         <div className="skill-title"><span className="skill-category-icon"><Icon name={group.icon}/></span><h3>{group.name}</h3><span className="skill-count" aria-label={group.skills.length+' entries'}>{group.skills.length}</span></div>
+         <div className="tags skill-tags">{group.skills.map(skill=><span key={skill}>{skill}</span>)}</div>
+       </article>)}
+     </div>}
+ </section>
 }
 function SectionHeading({overline,title,subtitle}){return <div className="section-heading"><div className="eyebrow"><span/>{overline}</div><h2>{title}</h2><p>{subtitle}</p></div>}
 createRoot(document.getElementById('root')).render(<App/>);
