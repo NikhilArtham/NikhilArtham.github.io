@@ -32,7 +32,7 @@ export const projects = [
     metric:'20+ CI/CD pipelines', tags:['Jenkins','GitHub Actions','MWAA','SQL'],
     steps:['Commit','Build & checks','Deploy','Monitor'],
     details:'Managed 20+ Jenkins and GitHub Actions pipelines for infrastructure, database and application deployments. Supported the Amazon MWAA upgrade from 2.5.1 to 2.10.3 and automated DAG synchronization to S3.',
-    outcome:'5+ monthly production deployments across 6+ enterprise applications.',
+    outcome:'Manage 9–10 enterprise applications, with up to 5 applications released to production per week.',
     icon:'workflow'
   },
   {
