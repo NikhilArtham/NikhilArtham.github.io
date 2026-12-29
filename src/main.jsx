@@ -9,7 +9,7 @@ const nav = [['About','about'],['Experience','experience'],['Projects','projects
 const resume = import.meta.env.BASE_URL + 'Artham-Nikhil-Resume.pdf';
 const commands = [
   {cmd:'whoami', lines:[['name','Artham Nikhil'],['role','Cloud DevOps Engineer'],['location','Hyderabad, India']]},
-  {cmd:'cat stack.yaml', lines:[['cloud','AWS · Azure'],['iac','Terraform · Ansible'],['ci_cd','Jenkins · GitHub Actions'],['containers','Docker · Kubernetes']]},
+  {cmd:'cat stack.yaml', lines:[['cloud','AWS'],['iac','Terraform · Ansible'],['ci_cd','Jenkins · GitHub Actions'],['containers','Docker · Kubernetes']]},
   {cmd:'terraform impact', lines:[['environments','10+ AWS environments'],['deployments','6+ enterprise applications'],['cost_savings','~$500 / month']]}
 ];
 const pipeline = [
@@ -116,7 +116,7 @@ function SkillsSection(){
    {filtering&&<div className="skill-results"><span role="status">{visible.length} {visible.length===1?'category':'categories'} matching your filters</span><button type="button" onClick={reset}>Reset filters</button></div>}
    {visible.length===0?<div className="skills-empty"><Search size={24}/><h3>No matching skills</h3><p>Try a different search or clear the category filter.</p><button type="button" className="button secondary" onClick={reset}>Show all skills</button></div>:
      <div className={'skills-grid expanded-skills'+(visible.length===1?' single-skill-group':'')}>
-       {visible.map(group=><article key={group.name} className={'skill-card expanded-skill-card'+(group.name==='AWS Services'?' wide-skill-card':'')}>
+       {visible.map(group=><article key={group.name} className={'skill-card expanded-skill-card'+(group.name==='Cloud Services'?' wide-skill-card':'')}>
          <div className="skill-title"><span className="skill-category-icon"><Icon name={group.icon}/></span><h3>{group.name}</h3><span className="skill-count" aria-label={group.skills.length+' entries'}>{group.skills.length}</span></div>
          <div className="tags skill-tags">{group.skills.map(skill=><span key={skill}>{skill}</span>)}</div>
        </article>)}

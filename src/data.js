@@ -47,8 +47,7 @@ export const projects = [
 ];
 
 export const skillGroups = [
-  {"name":"Cloud Platforms","icon":"cloud","skills":["AWS","Azure"]},
-  {"name":"AWS Services","icon":"server","skills":["EC2","ECS","EKS","Lambda","S3","EFS","VPC","RDS","Aurora","DynamoDB","AWS Batch","Step Functions","EventBridge","SQS","SNS","Glue","DMS","CloudWatch","Athena","IAM","KMS","Secrets Manager","Systems Manager","ElastiCache","MWAA (Airflow)","Redshift","API Gateway","CloudFront","Route 53","Auto Scaling","CloudTrail","Security Hub","AWS Organizations","EBS"]},
+  {"name":"Cloud Services","icon":"cloud","skills":["AWS","EC2","ECS","EKS","Lambda","S3","EFS","VPC","RDS","Aurora","DynamoDB","AWS Batch","Step Functions","EventBridge","SQS","SNS","Glue","DMS","CloudWatch","Athena","IAM","KMS","Secrets Manager","Systems Manager","ElastiCache","MWAA (Airflow)","Redshift","API Gateway","CloudFront","Route 53","Auto Scaling","CloudTrail","Security Hub","AWS Organizations","EBS","Azure (basic knowledge)"]},
   {"name":"Infrastructure as Code","icon":"layers","skills":["Terraform","CloudFormation","Ansible","Terraform modules","Remote state & locking","Multi-account provisioning","Terraform workspaces","Terragrunt","Ansible Vault"]},
   {"name":"Containers & Orchestration","icon":"container","skills":["Docker","Kubernetes","Amazon EKS","Amazon ECS","Helm","Docker Compose","Kubernetes RBAC","Ingress","Container troubleshooting"]},
   {"name":"CI/CD & DevOps","icon":"workflow","skills":["GitHub Actions","AWS CodePipeline","AWS CodeBuild","Jenkins","Git","GitOps","JFrog Artifactory","Amazon ECR","Multibranch pipelines","Reusable workflows"]},
