@@ -1,1 +1,29 @@
-# Nikhil-infra.github.io
+# Artham Nikhil — Cloud & DevOps portfolio
+
+A responsive, static React/Vite portfolio built around cloud engineering, automation and professional case studies. All professional examples are high-level summaries based on the supplied resume; no internal code or configurations are included.
+
+## Local development
+
+Requires Node.js 22 or newer.
+
+```sh
+npm ci
+npm run dev
+npm run build
+npm run preview
+```
+
+## Deployment
+
+For a clean user-site link, the repository must be named `NikhilArtham.github.io`. In GitHub, go to **Settings → Pages → Build and deployment → Source → GitHub Actions**. The included workflow builds and publishes on pushes to `main`, or via **Actions → Deploy portfolio to GitHub Pages → Run workflow**.
+
+The intended URL is https://nikhilartham.github.io/ after the repository is renamed and Pages is enabled. Vite uses a relative base, so a project-site path is supported too.
+
+## Updates
+
+- Edit `src/data.js` for project, contact, skill and certification information.
+- Edit `src/main.jsx` for the layout and experience content.
+- Edit `src/styles.css` for the visual system and responsive styling.
+- Replace `public/Artham-Nikhil-Resume.pdf` with a public-safe resume when needed.
+
+Personal phone number is omitted from the public resume. Certification details are taken from the supplied resume; no external verification URLs have been invented.
