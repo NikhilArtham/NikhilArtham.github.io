@@ -1,9 +1,9 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, MapPin, Cloud, Terminal, Layers3, Workflow, Sparkles, ChartNoAxesCombined, Activity, ChevronDown, Check, CheckCircle2, Copy, Menu, X, GitBranch, Box, ShieldCheck, Code2, Cpu, Clock, Award, ExternalLink, CircleDot, Search, Server, Container, Network, Database, Wrench, Rocket, ClipboardCheck, Handshake, Trophy, Coins, GitPullRequest, Palette, Pause, Play} from 'lucide-react';
+import {ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, MapPin, Cloud, Terminal, Layers3, Workflow, Sparkles, ChartNoAxesCombined, Activity, ChevronDown, Check, CheckCircle2, Copy, Menu, X, GitBranch, Box, ShieldCheck, Code2, Cpu, Clock, Award, ExternalLink, CircleDot, Search, Server, Container, Network, Database, Wrench, Rocket, ClipboardCheck, Handshake, Trophy, Coins, GitPullRequest} from 'lucide-react';
 import {profile, projects, skillGroups, certs, awards} from './data';
 import './styles.css';
-import {useMotionPreference,useTheme,useScrollEffects,useTypedCommand,useCountUp} from './motion';
+import {useMotionPreference,useScrollEffects,useTypedCommand,useCountUp} from './motion';
 
 const icons = {cloud:Cloud, layers:Layers3, workflow:Workflow, sparkles:Sparkles, chart:ChartNoAxesCombined, activity:Activity, terminal:Terminal, server:Server, container:Container, shield:ShieldCheck, network:Network, database:Database, operations:Wrench, rocket:Rocket, clipboard:ClipboardCheck, handshake:Handshake};
 const nav = [['Skills','skills'],['Experience','experience'],['Projects','projects'],['Certifications','certifications'],['Awards','awards'],['About','about']];
@@ -29,7 +29,6 @@ function App(){
  const [menu,setMenu]=useState(false), [active,setActive]=useState(''), [command,setCommand]=useState(0), [step,setStep]=useState(0), [expanded,setExpanded]=useState(null), [copied,setCopied]=useState(false);
  const timer=useRef(null);
  const motion=useMotionPreference();
- const [theme,setTheme]=useTheme();
  const progressRef=useScrollEffects(motion.enabled);
  const typed=useTypedCommand(commands[command].cmd,motion.enabled);
  useEffect(()=>{let observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)setActive(entry.target.id);});},{rootMargin:'-21% 0px -60% 0px'});document.querySelectorAll('main section[id]').forEach(x=>observer.observe(x));return ()=>{observer.disconnect();clearTimeout(timer.current)}},[]);
@@ -40,8 +39,6 @@ function App(){
   <a href="#top" className="brand" aria-label="Artham Nikhil home"><span className="brand-icon"><Terminal size={20}/></span><span>nikhil<span className="blue">.infra</span></span></a>
   <nav className={menu?'navlinks open':'navlinks'} aria-label="Main navigation">{nav.map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)} className={active===id?'active':''}>{label}</a>)}<a className="mobile-contact" href="#contact" onClick={()=>setMenu(false)}>Contact</a></nav>
   <div className="header-actions">
-   <label className="theme-control"><Palette size={16} aria-hidden="true"/><select aria-label="Portfolio colour theme" value={theme} onChange={event=>setTheme(event.target.value)}><option value="emerald">Emerald</option><option value="navy">Navy</option></select><ChevronDown size={13} aria-hidden="true"/></label>
-   <button type="button" className="motion-control" onClick={motion.toggle} aria-label={motion.enabled?'Pause motion':'Enable motion'} aria-pressed={!motion.enabled} disabled={motion.reduced} title={motion.reduced?'Motion disabled by your device settings':motion.enabled?'Pause motion':'Enable motion'}>{motion.enabled?<Pause size={15} aria-hidden="true"/>:<Play size={15} aria-hidden="true"/>}</button>
    <a className="nav-contact" href="#contact">Let's connect <ArrowUpRight size={15}/></a>
   <button className="menu-button" onClick={()=>setMenu(!menu)} aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu}>{menu?<X/>:<Menu/>}</button>
   </div>
@@ -175,6 +172,7 @@ function SkillsSection(){
 }
 function SectionHeading({overline,title,subtitle}){return <div className="section-heading"><div className="eyebrow"><span/>{overline}</div><h2>{title}</h2><p>{subtitle}</p></div>}
 createRoot(document.getElementById('root')).render(<App/>);
+
 
 
 

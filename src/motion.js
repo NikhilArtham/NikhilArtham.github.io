@@ -3,7 +3,6 @@ import {useEffect, useRef, useState} from 'react';
 const reducedQuery = '(prefers-reduced-motion: reduce)';
 export function useMotionPreference(){
   const [reduced,setReduced]=useState(()=>window.matchMedia(reducedQuery).matches);
-  const [paused,setPaused]=useState(()=>{try{return localStorage.getItem('nikhil-motion')==='paused'}catch{return false}});
   useEffect(()=>{
     const query=window.matchMedia(reducedQuery);
     const update=()=>setReduced(query.matches);
@@ -11,20 +10,9 @@ export function useMotionPreference(){
     return ()=>query.removeEventListener('change',update);
   },[]);
   useEffect(()=>{
-    document.documentElement.dataset.motion=reduced||paused?'off':'on';
-    try{localStorage.setItem('nikhil-motion',paused?'paused':'on')}catch{}
-  },[reduced,paused]);
-  return {enabled:!reduced&&!paused,reduced,paused,toggle:()=>setPaused(p=>!p)};
-}
-export function useTheme(){
-  const [theme,setTheme]=useState(()=>document.documentElement.dataset.theme==='navy'?'navy':'emerald');
-  useEffect(()=>{
-    document.documentElement.dataset.theme=theme;
-    const meta=document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute('content',theme==='navy'?'#07101f':'#090e0d');
-    try{localStorage.setItem('nikhil-theme',theme)}catch{}
-  },[theme]);
-  return [theme,setTheme];
+    document.documentElement.dataset.motion=reduced?'off':'on';
+  },[reduced]);
+  return {enabled:!reduced};
 }
 export function useScrollEffects(enabled){
   const progress=useRef(null);
@@ -102,3 +90,4 @@ export function useCountUp(value,enabled){
   },[value,enabled]);
   return [ref,display];
 }
+
