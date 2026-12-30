@@ -69,3 +69,21 @@
 @keyframes award-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:680px){.award-grid{grid-template-columns:minmax(0,1fr)}.award-card{padding:19px}.award-title-icon{width:43px;height:43px;margin-top:15px}.award-title-icon svg{width:22px}.award-toolbar{align-items:flex-start;flex-direction:column;gap:8px}.award-filters button{padding:8px 10px;font-size:11px}.award-card h3{font-size:18px}.metric-value .metric-icon{width:27px;height:27px}.metric-value .metric-icon svg{width:16px;height:16px}}
 @media(max-width:360px){.metric-value .metric-icon{width:23px;height:23px}.metric-value .metric-icon svg{width:14px;height:14px}}
+
+
+/* Recruiter-first stack, with the full skill catalog on demand. */
+.core-tech-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.core-tech{display:flex;align-items:center;gap:13px;min-width:0;padding:15px;text-align:left;color:#e6f0ff;background:linear-gradient(145deg,#14263d,#0e1c30);border:1px solid #29445f;border-radius:11px;font:inherit;transition:transform .2s,border-color .2s,background .2s}
+.core-tech:hover,.core-tech:focus-visible{transform:translateY(-2px);border-color:#6ea9ed;background:#183655}
+.core-tech-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;background:#183a5b;color:#8dc8ff;border:1px solid #315b83;border-radius:9px}
+.core-tech strong{flex:1;min-width:0;line-height:1.3;font-size:14px;overflow-wrap:anywhere}
+.core-arrow{color:#80b6e9;flex:none;transition:transform .2s}
+.core-tech:hover .core-arrow{transform:translate(2px,-2px)}
+.skill-catalog-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid #315579;border-radius:10px;background:#111f33;color:#c3dfff;padding:14px 16px;font:inherit;font-size:13px;font-weight:650;transition:background .2s,border-color .2s}
+.skill-catalog-toggle>span{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.skill-catalog-toggle small{font-weight:400;color:#91a8c6;font-size:11px;margin-left:2px}
+.skill-catalog-toggle:hover{background:#183655;border-color:#6ea9ed}
+.skill-catalog-toggle>svg{flex:none;transition:transform .2s}
+#skill-catalog:not([hidden]){margin-top:19px}
+[hidden]{display:none!important}
+@media(max-width:680px){.core-tech-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.core-tech{gap:9px;padding:10px}.core-tech-icon{width:32px;height:32px}.core-tech-icon svg{width:18px;height:18px}.core-tech strong{font-size:12px}.core-arrow{display:none}.skill-catalog-toggle{padding:12px;font-size:12px}}

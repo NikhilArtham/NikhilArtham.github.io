@@ -5,12 +5,12 @@ import {profile, projects, skillGroups, certs, awards} from './data';
 import './styles.css';
 
 const icons = {cloud:Cloud, layers:Layers3, workflow:Workflow, sparkles:Sparkles, chart:ChartNoAxesCombined, activity:Activity, terminal:Terminal, server:Server, container:Container, shield:ShieldCheck, network:Network, database:Database, operations:Wrench, rocket:Rocket, clipboard:ClipboardCheck, handshake:Handshake};
-const nav = [['About','about'],['Experience','experience'],['Awards','awards'],['Projects','projects'],['Skills','skills'],['Certifications','certifications']];
+const nav = [['Skills','skills'],['Experience','experience'],['Projects','projects'],['Certifications','certifications'],['Awards','awards'],['About','about']];
 const resume = import.meta.env.BASE_URL + 'Artham-Nikhil-Resume.pdf';
 const commands = [
   {cmd:'whoami', lines:[['name','Artham Nikhil'],['role','Cloud DevOps Engineer'],['location','Hyderabad, India']]},
   {cmd:'cat stack.yaml', lines:[['cloud','AWS'],['iac','Terraform · Ansible'],['ci_cd','Jenkins · GitHub Actions'],['containers','Docker · Kubernetes']]},
-  {cmd:'terraform impact', lines:[['environments','30+ AWS accounts & environments'],['modules','10+ golden modules'],['effort_saved','~60% manual effort'],['cost_savings','~$500 / month']]}
+  {cmd:'terraform impact', lines:[['environments','30+ AWS accounts & environments'],['modules','10+ golden modules'],['coverage','25 AWS services'],['effort_saved','~60% manual effort'],['cost_savings','~$500 / month']]}
 ];
 const pipeline = [
  {label:'Source', icon:GitBranch, detail:'Git-based changes and infrastructure requirements.'},
@@ -38,8 +38,8 @@ function App(){
   <div className="hero-copy">
     <div className="eyebrow"><span className="status-dot"/> CLOUD &amp; DEVOPS ENGINEER</div>
     <h1>Building reliable<br/>cloud <span>infrastructure.</span></h1>
-    <p className="intro">I'm <strong>Artham Nikhil</strong> — a DevOps engineer at Accenture, turning complex infrastructure into scalable, automated, production-ready systems.</p>
-    <div className="hero-actions"><a href="#projects" className="button primary">Explore my work <ArrowRight size={18}/></a><a href={resume} download className="button secondary"><Download size={17}/> Resume</a></div>
+    <p className="intro">I'm <strong>Artham Nikhil</strong> — an AWS Cloud &amp; DevOps Engineer at Accenture, specializing in Terraform, CI/CD, DevSecOps and AI-driven infrastructure automation.</p>
+    <div className="hero-actions"><a href="#skills" className="button primary">Explore my skills <ArrowRight size={18}/></a><a href={resume} download className="button secondary"><Download size={17}/> Resume</a></div>
     <div className="hero-meta"><span><MapPin size={16}/> Hyderabad, India</span><span className="meta-divider"/><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a><a href={'mailto:'+profile.email} aria-label="Email"><Mail size={19}/></a></div>
   </div>
   <div className="hero-visual">
@@ -60,20 +60,16 @@ function App(){
   </div>
  </section>
  <div className="metrics shell">
-  {[['30+','AWS accounts & environments','Infrastructure management',Cloud],['10+','Terraform golden modules','Reusable infrastructure as code',Layers3],['20+','CI/CD pipelines','Jenkins & GitHub Actions',Workflow],['9–10','Enterprise applications managed','Up to 5 released to production weekly',Box],['150+','Vulnerabilities remediated','AWS security & DevSecOps',ShieldCheck],['30+','Repositories migrated','GitHub Enterprise to Cloud',GitPullRequest],['~60%','Manual effort reduced','AI-assisted provisioning',Sparkles],['~$500','Monthly cost savings','Resource scheduling',Coins]].map(([n,label,detail,I])=><div className="metric" key={label}><div className="metric-value"><strong>{n}</strong><span className="metric-icon"><I size={19} aria-hidden="true"/></span></div><span>{label}</span><small>{detail}</small></div>)}
+  {[['30+','AWS accounts & environments','Infrastructure management',Cloud],['25','AWS services covered','10+ reusable Terraform golden modules',Layers3],['20+','CI/CD pipelines','Jenkins & GitHub Actions',Workflow],['9–10','Enterprise applications managed','Up to 5 released to production weekly',Box],['300+','Vulnerabilities remediated','AWS security & DevSecOps',ShieldCheck],['30+','Repositories migrated','GitHub Enterprise to Cloud',GitPullRequest],['~60%','Manual effort reduced','AI-assisted provisioning',Sparkles],['~$500','Monthly cost savings','Resource scheduling',Coins]].map(([n,label,detail,I])=><div className="metric" key={label}><div className="metric-value"><strong>{n}</strong><span className="metric-icon"><I size={19} aria-hidden="true"/></span></div><span>{label}</span><small>{detail}</small></div>)}
  </div>
- <section id="about" className="section shell about">
-  <div><div className="eyebrow"><span/> ABOUT ME</div><h2>Automation first.<br/>Reliability always.</h2></div>
-  <div className="about-text"><p>I specialize in AWS infrastructure, Infrastructure as Code, and CI/CD. I build reusable modules and architecture-driven workflows that make provisioning more consistent, reduce manual work, and help teams deliver confidently.</p><p>At Accenture since February 2024, I support a US healthcare client across development, QA and production, combining Terraform, CI/CD, cloud security, monitoring and AI-assisted automation.</p><div className="about-education"><Award size={20}/><div><strong>Bachelor of Technology</strong><span>CMR Institute of Technology · 2019 – 2023</span></div></div></div>
- </section>
+ <SkillsSection/>
  <section id="experience" className="section shell">
   <SectionHeading overline="CAREER" title="Experience" subtitle="Practical engineering across infrastructure, delivery and cloud operations."/>
   <div className="experience-card"><div className="experience-header"><div className="company-icon"><span>accenture</span><span className="accenture-chevron">›</span></div><div><h3>Cloud DevOps Engineer</h3><span className="muted">Accenture · Hyderabad, India</span></div><span className="date-pill"><Clock size={14}/> Feb 2024 – Present</span></div>
   <div className="experience-grid">
-  {[['Infrastructure engineering','Developed 10+ Terraform golden modules and managed infrastructure across 30+ AWS accounts and environments.',Layers3],['AI-assisted provisioning','Automated infrastructure generation and validation across 10+ AWS environments using Kiro, reusable modules, helper scripts and REST APIs; reduced estimated manual effort by 60%.',Sparkles],['Reliable delivery','Manage 20+ Jenkins and GitHub Actions pipelines across 9–10 enterprise applications, coordinating production releases for up to 5 applications per week.',Workflow],['DevSecOps','Remediated 150+ security vulnerabilities across AWS infrastructure and configuration baselines.',ShieldCheck],['Cloud platform modernization','Supported 30+ GitHub Cloud repository migrations, an Amazon Linux 2023 migration, and the MWAA 2.5.1 to 2.10.3 upgrade.',GitBranch],['Cloud operations','Implemented CloudWatch dashboards, alarms and log monitoring; collaborated on troubleshooting and root cause analysis. Automated resource scheduling, saving about $500 per month.',Activity]].map(([t,d,I])=><div className="experience-item" key={t}><I size={21}/><div><h4>{t}</h4><p>{d}</p></div></div>)}
+  {[['Infrastructure engineering','Developed 10+ reusable Terraform golden modules and standardized templates covering 25 AWS services; managed infrastructure across 30+ AWS accounts and environments.',Layers3],['AI-assisted provisioning','Automated infrastructure generation and validation across 10+ AWS environments using Kiro, reusable modules, helper scripts and REST APIs; reduced estimated manual effort by 60%.',Sparkles],['Reliable delivery','Manage 20+ Jenkins and GitHub Actions pipelines across 9–10 enterprise applications, coordinating production releases for up to 5 applications per week.',Workflow],['DevSecOps','Remediated 300+ security vulnerabilities across AWS infrastructure and configuration baselines.',ShieldCheck],['Cloud platform modernization','Supported 30+ GitHub Cloud repository migrations, an Amazon Linux 2023 migration, and the MWAA 2.5.1 to 2.10.3 upgrade.',GitBranch],['Cloud operations','Implemented CloudWatch dashboards, alarms and log monitoring; collaborated on troubleshooting and root cause analysis. Automated resource scheduling, saving about $500 per month.',Activity]].map(([t,d,I])=><div className="experience-item" key={t}><I size={21}/><div><h4>{t}</h4><p>{d}</p></div></div>)}
   </div></div>
  </section>
- <AwardsSection/>
  <section id="projects" className="section shell">
   <SectionHeading overline="SELECTED WORK" title="Engineering in practice." subtitle="A selection of professional initiatives and their impact. Public summaries, not proprietary source code."/>
   <div className="projects-grid">{projects.map((p,i)=><article className={'project-card '+(i===0?'featured':'')} key={p.id}>
@@ -86,10 +82,14 @@ function App(){
     {expanded===p.id&&<div className="project-detail" id={'detail-'+p.id}><p>{p.details}</p><strong>{p.outcome}</strong></div>}
   </article>)}</div>
  </section>
- <SkillsSection/>
  <section id="certifications" className="section shell">
   <SectionHeading overline="CREDENTIALS" title="Certifications" subtitle="Cloud architecture and infrastructure as code."/>
   <div className="cert-grid">{certs.map(c=><article className="cert-card" key={c.name}><div className="cert-mark">{c.mark==='AWS'?<Cloud size={25}/>:<Layers3 size={25}/>}<span>{c.mark}</span></div><div><span className="cert-issuer">{c.issuer}</span><h3>{c.name}</h3><span className="muted">{c.code}</span></div></article>)}</div>
+ </section>
+ <AwardsSection/>
+ <section id="about" className="section shell about">
+  <div><div className="eyebrow"><span/> ABOUT ME</div><h2>Automation first.<br/>Reliability always.</h2></div>
+  <div className="about-text"><p>I specialize in AWS infrastructure, Infrastructure as Code, and CI/CD. I build reusable modules and architecture-driven workflows that make provisioning more consistent, reduce manual work, and help teams deliver confidently.</p><p>At Accenture since February 2024, I support a US healthcare client across development, QA and production, combining Terraform, CI/CD, cloud security, monitoring and AI-assisted automation.</p><div className="about-education"><Award size={20}/><div><strong>Bachelor of Technology</strong><span>CMR Institute of Technology · 2019 – 2023</span></div></div></div>
  </section>
  <section id="contact" className="section shell contact"><div className="contact-box"><div className="contact-copy"><div className="eyebrow"><span className="status-dot"/> GET IN TOUCH</div><h2>Let's build something<br/><span className="blue">that scales.</span></h2><p>Let's talk cloud infrastructure, automation, and engineering opportunities.</p><div className="hero-actions"><a href={'mailto:'+profile.email} className="button primary"><Mail size={17}/> Get in touch <ArrowUpRight size={16}/></a><button className="button secondary" onClick={copyEmail}>{copied?<Check size={17}/>:<Copy size={17}/>} {copied?'Email copied':'Copy email'}</button></div><a className="contact-email" href={'mailto:'+profile.email}>{profile.email}</a></div>
   <div className="contact-links"><a href={profile.github} target="_blank" rel="noreferrer"><Github/><div><strong>GitHub</strong><small>@NikhilArtham</small></div><ArrowUpRight size={18}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin/><div><strong>LinkedIn</strong><small>Artham Nikhil</small></div><ArrowUpRight size={18}/></a><a href={resume} download><Download/><div><strong>Resume</strong><small>Download PDF</small></div><ArrowDown size={18}/></a></div></div></section>
@@ -114,8 +114,21 @@ function AwardsSection(){
   </article>)}</div>
  </section>
 }
+const coreTechnologies=[
+ {name:'AWS', icon:Cloud, category:'Cloud Services', search:''},
+ {name:'Terraform', icon:Layers3, category:'Infrastructure as Code', search:'Terraform'},
+ {name:'Jenkins', icon:Workflow, category:'CI/CD & DevOps', search:'Jenkins'},
+ {name:'GitHub Actions', icon:Github, category:'CI/CD & DevOps', search:'GitHub Actions'},
+ {name:'Ansible', icon:Terminal, category:'Infrastructure as Code', search:'Ansible'},
+ {name:'Docker', icon:Container, category:'Containers & Orchestration', search:'Docker'},
+ {name:'Kubernetes', icon:Box, category:'Containers & Orchestration', search:'Kubernetes'},
+ {name:'DevSecOps', icon:ShieldCheck, category:'Security & Compliance', search:''},
+ {name:'AI Automation', icon:Sparkles, category:'AI-Assisted Engineering', search:''}
+];
 function SkillsSection(){
- const [category,setCategory]=useState('All'), [search,setSearch]=useState('');
+ const [category,setCategory]=useState('All'), [search,setSearch]=useState(''), [catalogOpen,setCatalogOpen]=useState(false);
+ const openCore=(tech)=>{setCategory(tech.category);setSearch(tech.search);setCatalogOpen(true);};
+ const toggleCatalog=()=>{if(!catalogOpen){setCategory('All');setSearch('');}setCatalogOpen(!catalogOpen);};
  const term=search.trim().toLowerCase();
  const visible=skillGroups
    .filter(group=>category==='All'||group.name===category)
@@ -124,7 +137,12 @@ function SkillsSection(){
  const filtering=category!=='All'||term!=='';
  const reset=()=>{setSearch('');setCategory('All')};
  return <section id="skills" className="section shell">
-   <SectionHeading overline="TOOLKIT" title="Technical skills" subtitle="Explore my cloud, infrastructure, automation and engineering toolkit."/>
+   <SectionHeading overline="TOOLKIT" title="Technical skills" subtitle="Core technologies I work with across AWS infrastructure, automation and delivery."/>
+   <div className="core-tech-grid" aria-label="Core technologies">
+     {coreTechnologies.map(tech=><button className="core-tech" key={tech.name} type="button" aria-controls="skill-catalog" aria-label={'Explore '+tech.name+' skills'} onClick={()=>openCore(tech)}><span className="core-tech-icon"><tech.icon size={23} strokeWidth={1.7} aria-hidden="true"/></span><strong>{tech.name}</strong><ArrowUpRight className="core-arrow" size={15} aria-hidden="true"/></button>)}
+   </div>
+   <button type="button" className="skill-catalog-toggle" aria-controls="skill-catalog" aria-expanded={catalogOpen} onClick={toggleCatalog}><span><Search size={18} aria-hidden="true"/>{catalogOpen?'Hide complete technical toolkit':'Explore complete technical toolkit'}<small>{skillGroups.length} categories</small></span><ChevronDown size={19} className={catalogOpen?'rotated':''} aria-hidden="true"/></button>
+   <div id="skill-catalog" hidden={!catalogOpen}>
    <div className="skills-toolbar">
      <label className="skill-search"><Search size={18} aria-hidden="true"/><input type="search" value={search} placeholder="Search skills, e.g. Terraform or Kubernetes" aria-label="Search technical skills" onChange={event=>setSearch(event.target.value)}/>{search&&<button type="button" aria-label="Clear skill search" onClick={()=>setSearch('')}><X size={17}/></button>}</label>
      <span className="skill-group-count">{skillGroups.length} skill categories</span>
@@ -139,8 +157,10 @@ function SkillsSection(){
          <div className="tags skill-tags">{group.skills.map(skill=><span key={skill}>{skill}</span>)}</div>
        </article>)}
      </div>}
+   </div>
  </section>
 }
 function SectionHeading({overline,title,subtitle}){return <div className="section-heading"><div className="eyebrow"><span/>{overline}</div><h2>{title}</h2><p>{subtitle}</p></div>}
 createRoot(document.getElementById('root')).render(<App/>);
+
 

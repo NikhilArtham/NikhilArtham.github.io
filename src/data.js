@@ -21,9 +21,9 @@ export const projects = [
   {
     id:'modules', category:'Infrastructure as Code', title:'Reusable Terraform golden modules',
     description:'Designed standardized infrastructure modules and architecture-driven templates to deliver consistent, maintainable AWS environments.',
-    metric:'10+ golden modules', tags:['Terraform','AWS','VPC','IAM'], steps:['Architecture','Module selection','Plan','Deploy'],
-    details:'Developed 10+ reusable Terraform golden modules and managed infrastructure across 30+ AWS accounts and environments. Configured VPC, subnets, route tables, security groups and IAM using standardized patterns.',
-    outcome:'Standardized infrastructure delivery across 30+ AWS accounts and environments.',
+    metric:'25 AWS services covered', tags:['Terraform','AWS','Golden modules'], steps:['Architecture','Module selection','Plan','Deploy'],
+    details:'Developed 10+ reusable Terraform golden modules and standardized templates covering 25 AWS services, from compute and networking to security, storage, data and application integration. Managed infrastructure across 30+ AWS accounts and environments.',
+    outcome:'25 AWS services covered by reusable infrastructure patterns across 30+ AWS accounts and environments.',
     icon:'layers'
   },
   {
@@ -47,10 +47,10 @@ export const projects = [
   {
     id:'security', category:'DevSecOps', title:'AWS security & vulnerability remediation',
     description:'Strengthened AWS infrastructure security by remediating findings across services and configuration baselines.',
-    metric:'150+ vulnerabilities remediated', tags:['AWS','IAM','Security Hub','S3','ECS','Redshift'],
+    metric:'300+ vulnerabilities remediated', tags:['AWS','IAM','Security Hub','S3','ECS','Redshift'],
     steps:['Assess','Prioritize','Remediate','Validate'],
     details:'Remediated findings involving S3 bucket policies, least-privilege IAM, ECS read-only root filesystems, Redshift TLS enforcement and RDS parameter groups; supported Security Hub remediation.',
-    outcome:'Remediated more than 150 security vulnerabilities.',
+    outcome:'Remediated 300+ security vulnerabilities.',
     icon:'shield'
   },
   {
@@ -91,3 +91,4 @@ export const awards = [
   {name:'Tech Star of the Month', category:'AI & automation', group:'Delivery & automation', icon:'sparkles', description:'Recognized for creating an AI agent to automate infrastructure provisioning.'},
   {name:'Friend in Need Award', category:'Teamwork', group:'Team & workflows', icon:'handshake', description:'Recognized for supporting team members and providing assistance wherever needed.'}
 ];
+
