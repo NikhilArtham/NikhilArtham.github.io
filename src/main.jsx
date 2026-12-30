@@ -1,8 +1,9 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, MapPin, Cloud, Terminal, Layers3, Workflow, Sparkles, ChartNoAxesCombined, Activity, ChevronDown, Check, CheckCircle2, Copy, Menu, X, GitBranch, Box, ShieldCheck, Code2, Cpu, Clock, Award, ExternalLink, CircleDot, Search, Server, Container, Network, Database, Wrench, Rocket, ClipboardCheck, Handshake, Trophy, Coins, GitPullRequest} from 'lucide-react';
+import {ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, MapPin, Cloud, Terminal, Layers3, Workflow, Sparkles, ChartNoAxesCombined, Activity, ChevronDown, Check, CheckCircle2, Copy, Menu, X, GitBranch, Box, ShieldCheck, Code2, Cpu, Clock, Award, ExternalLink, CircleDot, Search, Server, Container, Network, Database, Wrench, Rocket, ClipboardCheck, Handshake, Trophy, Coins, GitPullRequest, Palette, Pause, Play} from 'lucide-react';
 import {profile, projects, skillGroups, certs, awards} from './data';
 import './styles.css';
+import {useMotionPreference,useTheme,useScrollEffects,useTypedCommand,useCountUp} from './motion';
 
 const icons = {cloud:Cloud, layers:Layers3, workflow:Workflow, sparkles:Sparkles, chart:ChartNoAxesCombined, activity:Activity, terminal:Terminal, server:Server, container:Container, shield:ShieldCheck, network:Network, database:Database, operations:Wrench, rocket:Rocket, clipboard:ClipboardCheck, handshake:Handshake};
 const nav = [['Skills','skills'],['Experience','experience'],['Projects','projects'],['Certifications','certifications'],['Awards','awards'],['About','about']];
@@ -20,9 +21,17 @@ const pipeline = [
 ];
 function Icon({name,size=22,...props}){const Component=icons[name]||Box;return <Component size={size} {...props}/>}
 
+function MetricValue({value,enabled}){
+ const [ref,display]=useCountUp(value,enabled);
+ return <strong ref={ref} className="counter-value"><span className="sr-only">{value}</span><span aria-hidden="true">{display}</span></strong>
+}
 function App(){
  const [menu,setMenu]=useState(false), [active,setActive]=useState(''), [command,setCommand]=useState(0), [step,setStep]=useState(0), [expanded,setExpanded]=useState(null), [copied,setCopied]=useState(false);
  const timer=useRef(null);
+ const motion=useMotionPreference();
+ const [theme,setTheme]=useTheme();
+ const progressRef=useScrollEffects(motion.enabled);
+ const typed=useTypedCommand(commands[command].cmd,motion.enabled);
  useEffect(()=>{let observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)setActive(entry.target.id);});},{rootMargin:'-21% 0px -60% 0px'});document.querySelectorAll('main section[id]').forEach(x=>observer.observe(x));return ()=>{observer.disconnect();clearTimeout(timer.current)}},[]);
  const copyEmail=async()=>{try{await navigator.clipboard.writeText(profile.email);setCopied(true);clearTimeout(timer.current);timer.current=setTimeout(()=>setCopied(false),2500);}catch{window.location.href='mailto:'+profile.email}};
  return <>
@@ -30,9 +39,13 @@ function App(){
  <header className="header"><div className="nav shell">
   <a href="#top" className="brand" aria-label="Artham Nikhil home"><span className="brand-icon"><Terminal size={20}/></span><span>nikhil<span className="blue">.infra</span></span></a>
   <nav className={menu?'navlinks open':'navlinks'} aria-label="Main navigation">{nav.map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)} className={active===id?'active':''}>{label}</a>)}<a className="mobile-contact" href="#contact" onClick={()=>setMenu(false)}>Contact</a></nav>
-  <a className="nav-contact" href="#contact">Let's connect <ArrowUpRight size={15}/></a>
+  <div className="header-actions">
+   <label className="theme-control"><Palette size={16} aria-hidden="true"/><select aria-label="Portfolio colour theme" value={theme} onChange={event=>setTheme(event.target.value)}><option value="emerald">Emerald</option><option value="navy">Navy</option></select><ChevronDown size={13} aria-hidden="true"/></label>
+   <button type="button" className="motion-control" onClick={motion.toggle} aria-label={motion.enabled?'Pause motion':'Enable motion'} aria-pressed={!motion.enabled} disabled={motion.reduced} title={motion.reduced?'Motion disabled by your device settings':motion.enabled?'Pause motion':'Enable motion'}>{motion.enabled?<Pause size={15} aria-hidden="true"/>:<Play size={15} aria-hidden="true"/>}</button>
+   <a className="nav-contact" href="#contact">Let's connect <ArrowUpRight size={15}/></a>
   <button className="menu-button" onClick={()=>setMenu(!menu)} aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu}>{menu?<X/>:<Menu/>}</button>
- </div></header>
+  </div>
+ </div><div className="scroll-track" aria-hidden="true"><div ref={progressRef} className="scroll-progress"/></div></header>
  <main id="main">
  <section id="top" className="hero shell">
   <div className="hero-copy">
@@ -47,20 +60,20 @@ function App(){
     <div className="canvas-grid"/><div className="canvas-glow"/>
     <div className="canvas-label"><span className="status-dot"/> INFRASTRUCTURE WORKFLOW</div>
     <div className="cloud-core"><Cloud size={42} strokeWidth={1.5}/><span>Cloud infrastructure</span></div>
-    <div className="branches"><i/><i/><i/><i/></div>
+    <div className="branches" key={step} aria-hidden="true"><i/><i/><i/><i/></div>
     <div className="pipeline" aria-label="Illustrative infrastructure workflow">{pipeline.map((p,i)=><button key={p.label} className={'pipe '+(step===i?'selected':'')} onClick={()=>setStep(i)} aria-pressed={step===i}><p.icon size={23} strokeWidth={1.7}/><span>{p.label}</span></button>)}</div>
     <div className="pipeline-detail" aria-live="polite"><CircleDot size={14}/>{pipeline[step].detail}</div>
    </div>
    <div className="terminal-panel">
     <div className="terminal-header"><span className="terminal-dots"><i/><i/><i/></span><span>nikhil@infra ~</span><Terminal size={13}/></div>
-    <div className="terminal-body"><div className="terminal-prompt"><span>$</span> {commands[command].cmd}<span className="cursor"/></div>
+    <div className="terminal-body"><div className="terminal-prompt"><span>$</span> <span className="sr-only">{commands[command].cmd}</span><span className="typed-command" aria-hidden="true">{typed||" "}</span><span className="cursor" aria-hidden="true"/></div>
     <div className="terminal-lines" aria-live="polite">{commands[command].lines.map(([k,v])=><div key={k}><span>{k}:</span> {v}</div>)}</div></div>
     <div className="terminal-controls">{commands.map((c,i)=><button className={i===command?'selected':''} key={c.cmd} aria-pressed={i===command} onClick={()=>setCommand(i)}>{c.cmd}</button>)}</div>
    </div>
   </div>
  </section>
  <div className="metrics shell">
-  {[['30+','AWS accounts & environments','Infrastructure management',Cloud],['25','AWS services covered','10+ reusable Terraform golden modules',Layers3],['20+','CI/CD pipelines','Jenkins & GitHub Actions',Workflow],['9–10','Enterprise applications managed','Up to 5 released to production weekly',Box],['300+','Vulnerabilities remediated','AWS security & DevSecOps',ShieldCheck],['30+','Repositories migrated','GitHub Enterprise to Cloud',GitPullRequest],['~60%','Manual effort reduced','AI-assisted provisioning',Sparkles],['~$500','Monthly cost savings','Resource scheduling',Coins]].map(([n,label,detail,I])=><div className="metric" key={label}><div className="metric-value"><strong>{n}</strong><span className="metric-icon"><I size={19} aria-hidden="true"/></span></div><span>{label}</span><small>{detail}</small></div>)}
+  {[['30+','AWS accounts & environments','Infrastructure management',Cloud],['25','AWS services covered','10+ reusable Terraform golden modules',Layers3],['20+','CI/CD pipelines','Jenkins & GitHub Actions',Workflow],['9–10','Enterprise applications managed','Up to 5 released to production weekly',Box],['300+','Vulnerabilities remediated','AWS security & DevSecOps',ShieldCheck],['30+','Repositories migrated','GitHub Enterprise to Cloud',GitPullRequest],['~60%','Manual effort reduced','AI-assisted provisioning',Sparkles],['~$500','Monthly cost savings','Resource scheduling',Coins]].map(([n,label,detail,I])=><div className="metric" key={label}><div className="metric-value"><MetricValue value={n} enabled={motion.enabled}/><span className="metric-icon"><I size={19} aria-hidden="true"/></span></div><span>{label}</span><small>{detail}</small></div>)}
  </div>
  <SkillsSection/>
  <section id="experience" className="section shell">
@@ -115,13 +128,13 @@ function AwardsSection(){
  </section>
 }
 const coreTechnologies=[
- {name:'AWS', icon:Cloud, category:'Cloud Services', search:''},
- {name:'Terraform', icon:Layers3, category:'Infrastructure as Code', search:'Terraform'},
- {name:'Jenkins', icon:Workflow, category:'CI/CD & DevOps', search:'Jenkins'},
- {name:'GitHub Actions', icon:Github, category:'CI/CD & DevOps', search:'GitHub Actions'},
- {name:'Ansible', icon:Terminal, category:'Infrastructure as Code', search:'Ansible'},
- {name:'Docker', icon:Container, category:'Containers & Orchestration', search:'Docker'},
- {name:'Kubernetes', icon:Box, category:'Containers & Orchestration', search:'Kubernetes'},
+ {name:'AWS', logo:'aws', icon:Cloud, category:'Cloud Services', search:''},
+ {name:'Terraform', logo:'terraform', icon:Layers3, category:'Infrastructure as Code', search:'Terraform'},
+ {name:'Jenkins', logo:'jenkins', icon:Workflow, category:'CI/CD & DevOps', search:'Jenkins'},
+ {name:'GitHub Actions', logo:'githubactions', icon:Github, category:'CI/CD & DevOps', search:'GitHub Actions'},
+ {name:'Ansible', logo:'ansible', icon:Terminal, category:'Infrastructure as Code', search:'Ansible'},
+ {name:'Docker', logo:'docker', icon:Container, category:'Containers & Orchestration', search:'Docker'},
+ {name:'Kubernetes', logo:'kubernetes', icon:Box, category:'Containers & Orchestration', search:'Kubernetes'},
  {name:'DevSecOps', icon:ShieldCheck, category:'Security & Compliance', search:''},
  {name:'AI Automation', icon:Sparkles, category:'AI-Assisted Engineering', search:''}
 ];
@@ -139,7 +152,7 @@ function SkillsSection(){
  return <section id="skills" className="section shell">
    <SectionHeading overline="TOOLKIT" title="Technical skills" subtitle="Core technologies I work with across AWS infrastructure, automation and delivery."/>
    <div className="core-tech-grid" aria-label="Core technologies">
-     {coreTechnologies.map(tech=><button className="core-tech" key={tech.name} type="button" aria-controls="skill-catalog" aria-label={'Explore '+tech.name+' skills'} onClick={()=>openCore(tech)}><span className="core-tech-icon"><tech.icon size={23} strokeWidth={1.7} aria-hidden="true"/></span><strong>{tech.name}</strong><ArrowUpRight className="core-arrow" size={15} aria-hidden="true"/></button>)}
+     {coreTechnologies.map(tech=><button className="core-tech" key={tech.name} type="button" aria-controls="skill-catalog" aria-label={'Explore '+tech.name+' skills'} onClick={()=>openCore(tech)}><span className={'core-tech-icon'+(tech.logo?' brand-tile':'')}>{tech.logo?<img src={import.meta.env.BASE_URL+'logos/'+tech.logo+'.svg'} alt="" width="28" height="28" loading="eager" decoding="async"/>:<tech.icon size={23} strokeWidth={1.7} aria-hidden="true"/>}</span><strong>{tech.name}</strong><ArrowUpRight className="core-arrow" size={15} aria-hidden="true"/></button>)}
    </div>
    <button type="button" className="skill-catalog-toggle" aria-controls="skill-catalog" aria-expanded={catalogOpen} onClick={toggleCatalog}><span><Search size={18} aria-hidden="true"/>{catalogOpen?'Hide complete technical toolkit':'Explore complete technical toolkit'}<small>{skillGroups.length} categories</small></span><ChevronDown size={19} className={catalogOpen?'rotated':''} aria-hidden="true"/></button>
    <div id="skill-catalog" hidden={!catalogOpen}>
@@ -162,5 +175,6 @@ function SkillsSection(){
 }
 function SectionHeading({overline,title,subtitle}){return <div className="section-heading"><div className="eyebrow"><span/>{overline}</div><h2>{title}</h2><p>{subtitle}</p></div>}
 createRoot(document.getElementById('root')).render(<App/>);
+
 
 

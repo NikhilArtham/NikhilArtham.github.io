@@ -28,3 +28,8 @@ The intended URL is https://nikhilartham.github.io/ after the repository is rena
 
 The public resume includes the contact information approved for publication. Certification details are taken from the supplied resume; no external verification URLs have been invented.
 
+
+
+## Appearance and accessibility
+
+The default Obsidian & Emerald palette can be switched to the original Navy palette. The selected theme and optional pause-motion preference are stored locally in the visitor's browser. Scroll reveals, number animations, workflow pulses, and terminal typing respect the operating system's reduced-motion preference. Technology logos are bundled locally from Devicon; see `public/logos/LICENSE.txt` for attribution.
