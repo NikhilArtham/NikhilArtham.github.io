@@ -21,9 +21,10 @@ The intended URL is https://nikhilartham.github.io/ after the repository is rena
 
 ## Updates
 
-- Edit `src/data.js` for project, contact, skill and certification information.
+- Edit `src/data.js` for project, contact, skill, award and certification information.
 - Edit `src/main.jsx` for the layout and experience content.
 - Edit `src/styles.css` for the visual system and responsive styling.
 - Replace `public/Artham-Nikhil-Resume.pdf` with a public-safe resume when needed.
 
-Personal phone number is omitted from the public resume. Certification details are taken from the supplied resume; no external verification URLs have been invented.
+The public resume includes the contact information approved for publication. Certification details are taken from the supplied resume; no external verification URLs have been invented.
+

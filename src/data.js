@@ -83,3 +83,11 @@ export const certs = [
   {issuer:'Amazon Web Services', name:'AWS Certified Solutions Architect – Associate', code:'AWS · Associate', mark:'AWS'},
   {issuer:'HashiCorp', name:'HashiCorp Certified: Terraform Associate', code:'HashiCorp · Associate', mark:'TF'}
 ];
+
+
+export const awards = [
+  {name:'ACE Catalyst Award', category:'Production delivery', group:'Delivery & automation', icon:'rocket', description:'Recognized for the successful production go-live of a reinsurance application.'},
+  {name:'ACE Award', category:'Workflow improvement', group:'Team & workflows', icon:'clipboard', description:'Recognized for implementing a Confluence intake form to streamline workflows.'},
+  {name:'Tech Star of the Month', category:'AI & automation', group:'Delivery & automation', icon:'sparkles', description:'Recognized for creating an AI agent to automate infrastructure provisioning.'},
+  {name:'Friend in Need Award', category:'Teamwork', group:'Team & workflows', icon:'handshake', description:'Recognized for supporting team members and providing assistance wherever needed.'}
+];

@@ -1,11 +1,11 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, MapPin, Cloud, Terminal, Layers3, Workflow, Sparkles, ChartNoAxesCombined, Activity, ChevronDown, Check, CheckCircle2, Copy, Menu, X, GitBranch, Box, ShieldCheck, Code2, Cpu, Clock, Award, ExternalLink, CircleDot, Search, Server, Container, Network, Database, Wrench} from 'lucide-react';
-import {profile, projects, skillGroups, certs} from './data';
+import {ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, MapPin, Cloud, Terminal, Layers3, Workflow, Sparkles, ChartNoAxesCombined, Activity, ChevronDown, Check, CheckCircle2, Copy, Menu, X, GitBranch, Box, ShieldCheck, Code2, Cpu, Clock, Award, ExternalLink, CircleDot, Search, Server, Container, Network, Database, Wrench, Rocket, ClipboardCheck, Handshake, Trophy, Coins, GitPullRequest} from 'lucide-react';
+import {profile, projects, skillGroups, certs, awards} from './data';
 import './styles.css';
 
-const icons = {cloud:Cloud, layers:Layers3, workflow:Workflow, sparkles:Sparkles, chart:ChartNoAxesCombined, activity:Activity, terminal:Terminal, server:Server, container:Container, shield:ShieldCheck, network:Network, database:Database, operations:Wrench};
-const nav = [['About','about'],['Experience','experience'],['Projects','projects'],['Skills','skills'],['Certifications','certifications']];
+const icons = {cloud:Cloud, layers:Layers3, workflow:Workflow, sparkles:Sparkles, chart:ChartNoAxesCombined, activity:Activity, terminal:Terminal, server:Server, container:Container, shield:ShieldCheck, network:Network, database:Database, operations:Wrench, rocket:Rocket, clipboard:ClipboardCheck, handshake:Handshake};
+const nav = [['About','about'],['Experience','experience'],['Awards','awards'],['Projects','projects'],['Skills','skills'],['Certifications','certifications']];
 const resume = import.meta.env.BASE_URL + 'Artham-Nikhil-Resume.pdf';
 const commands = [
   {cmd:'whoami', lines:[['name','Artham Nikhil'],['role','Cloud DevOps Engineer'],['location','Hyderabad, India']]},
@@ -60,7 +60,7 @@ function App(){
   </div>
  </section>
  <div className="metrics shell">
-  {[['30+','AWS accounts & environments','Infrastructure management'],['10+','Terraform golden modules','Reusable infrastructure as code'],['20+','CI/CD pipelines','Jenkins & GitHub Actions'],['9–10','Enterprise applications managed','Up to 5 released to production weekly'],['150+','Vulnerabilities remediated','AWS security & DevSecOps'],['30+','Repositories migrated','GitHub Enterprise to Cloud'],['~60%','Manual effort reduced','AI-assisted provisioning'],['~$500','Monthly cost savings','Resource scheduling']].map(([n,label,detail])=><div className="metric" key={label}><strong>{n}</strong><span>{label}</span><small>{detail}</small></div>)}
+  {[['30+','AWS accounts & environments','Infrastructure management',Cloud],['10+','Terraform golden modules','Reusable infrastructure as code',Layers3],['20+','CI/CD pipelines','Jenkins & GitHub Actions',Workflow],['9–10','Enterprise applications managed','Up to 5 released to production weekly',Box],['150+','Vulnerabilities remediated','AWS security & DevSecOps',ShieldCheck],['30+','Repositories migrated','GitHub Enterprise to Cloud',GitPullRequest],['~60%','Manual effort reduced','AI-assisted provisioning',Sparkles],['~$500','Monthly cost savings','Resource scheduling',Coins]].map(([n,label,detail,I])=><div className="metric" key={label}><div className="metric-value"><strong>{n}</strong><span className="metric-icon"><I size={19} aria-hidden="true"/></span></div><span>{label}</span><small>{detail}</small></div>)}
  </div>
  <section id="about" className="section shell about">
   <div><div className="eyebrow"><span/> ABOUT ME</div><h2>Automation first.<br/>Reliability always.</h2></div>
@@ -73,6 +73,7 @@ function App(){
   {[['Infrastructure engineering','Developed 10+ Terraform golden modules and managed infrastructure across 30+ AWS accounts and environments.',Layers3],['AI-assisted provisioning','Automated infrastructure generation and validation across 10+ AWS environments using Kiro, reusable modules, helper scripts and REST APIs; reduced estimated manual effort by 60%.',Sparkles],['Reliable delivery','Manage 20+ Jenkins and GitHub Actions pipelines across 9–10 enterprise applications, coordinating production releases for up to 5 applications per week.',Workflow],['DevSecOps','Remediated 150+ security vulnerabilities across AWS infrastructure and configuration baselines.',ShieldCheck],['Cloud platform modernization','Supported 30+ GitHub Cloud repository migrations, an Amazon Linux 2023 migration, and the MWAA 2.5.1 to 2.10.3 upgrade.',GitBranch],['Cloud operations','Implemented CloudWatch dashboards, alarms and log monitoring; collaborated on troubleshooting and root cause analysis. Automated resource scheduling, saving about $500 per month.',Activity]].map(([t,d,I])=><div className="experience-item" key={t}><I size={21}/><div><h4>{t}</h4><p>{d}</p></div></div>)}
   </div></div>
  </section>
+ <AwardsSection/>
  <section id="projects" className="section shell">
   <SectionHeading overline="SELECTED WORK" title="Engineering in practice." subtitle="A selection of professional initiatives and their impact. Public summaries, not proprietary source code."/>
   <div className="projects-grid">{projects.map((p,i)=><article className={'project-card '+(i===0?'featured':'')} key={p.id}>
@@ -95,6 +96,23 @@ function App(){
  </main>
  <footer className="shell footer"><a href="#top" className="brand"><span className="brand-icon"><Terminal size={18}/></span>nikhil<span className="blue">.infra</span></a><span>© {new Date().getFullYear()} Artham Nikhil</span><a href="#top">Back to top ↑</a></footer>
  </>;
+}
+function AwardsSection(){
+ const groups=['All recognitions','Delivery & automation','Team & workflows'];
+ const [filter,setFilter]=useState(groups[0]);
+ const visible=awards.filter(a=>filter===groups[0]||a.group===filter);
+ return <section id="awards" className="section shell">
+  <div className="award-heading">
+    <SectionHeading overline="RECOGNITION" title="Awards & recognition" subtitle="Recognized at Accenture for engineering impact, innovation and team collaboration."/>
+    <span className="award-title-icon" aria-hidden="true"><Trophy size={29} strokeWidth={1.6}/></span>
+  </div>
+  <div className="award-toolbar"><div className="award-filters" role="group" aria-label="Filter awards">{groups.map(group=><button key={group} type="button" onClick={()=>setFilter(group)} aria-pressed={filter===group} className={filter===group?'selected':''}>{group}</button>)}</div><span className="award-count" role="status">{visible.length} {visible.length===1?'recognition':'recognitions'}</span></div>
+  <div className="award-grid">{visible.map(a=><article className="award-card" key={a.name}>
+    <div className="award-card-top"><span className="award-icon"><Icon name={a.icon} size={26} strokeWidth={1.7} aria-hidden="true"/></span><span className="award-issuer"><Award size={14} aria-hidden="true"/> Accenture</span></div>
+    <h3>{a.name}</h3><p>{a.description}</p>
+    <div className="award-category"><span className="award-category-dot" aria-hidden="true"/>{a.category}</div>
+  </article>)}</div>
+ </section>
 }
 function SkillsSection(){
  const [category,setCategory]=useState('All'), [search,setSearch]=useState('');
@@ -125,3 +143,4 @@ function SkillsSection(){
 }
 function SectionHeading({overline,title,subtitle}){return <div className="section-heading"><div className="eyebrow"><span/>{overline}</div><h2>{title}</h2><p>{subtitle}</p></div>}
 createRoot(document.getElementById('root')).render(<App/>);
+
