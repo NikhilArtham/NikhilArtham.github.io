@@ -1,0 +1,86 @@
+/* Obsidian & Emerald atmospheric lighting — no canvas, images or dependencies. */
+body {background:var(--base)}
+.ambient-lighting {
+ position:fixed;
+ inset:0;
+ z-index:0;
+ overflow:hidden;
+ pointer-events:none;
+ user-select:none;
+ contain:strict;
+ isolation:isolate;
+ background:radial-gradient(ellipse at 55% 105%,#10462e32,transparent 66%);
+}
+main,.footer {position:relative;z-index:1}
+.hero::before {background:none}
+.ambient-plane {
+ position:absolute;
+ inset:-16%;
+ transform:translate3d(0,0,0);
+ will-change:transform;
+}
+.ambient-pool {
+ position:absolute;
+ border-radius:50%;
+ transform:translate3d(0,0,0);
+ will-change:transform,opacity;
+}
+.ambient-pool-emerald {
+ width:88%;height:79%;left:31%;top:34%;
+ background:radial-gradient(ellipse at 50% 50%,#2d9c6366 0%,#1b75454d 22%,#12472f29 48%,transparent 72%);
+ animation:ambient-glide 20s cubic-bezier(.45,0,.55,1) infinite alternate;
+}
+.ambient-pool-jade {
+ width:73%;height:83%;left:-20%;top:24%;
+ background:radial-gradient(ellipse at 50% 50%,#16886e40 0%,#14624d2e 25%,#103b2e1a 48%,transparent 72%);
+ animation:ambient-wander 26s cubic-bezier(.45,0,.55,1) infinite alternate;
+}
+.ambient-pool-sage {
+ width:85%;height:65%;left:10%;top:-26%;
+ background:radial-gradient(ellipse at 50% 50%,#7d95642e 0%,#315c3c20 25%,#23453312 45%,transparent 70%);
+ animation:ambient-breathe 19s ease-in-out infinite alternate;
+}
+.ambient-pointer {
+ position:absolute;
+ left:0;top:0;
+ width:clamp(520px,82vw,1140px);
+ height:clamp(440px,90vh,810px);
+ border-radius:50%;
+ transform:translate3d(67vw,59vh,0) translate(-50%,-50%);
+ will-change:transform;
+ background:radial-gradient(ellipse at center,#40c67c3c 0%,#27965930 18%,#1a644321 38%,#163c2710 54%,transparent 72%);
+}
+.ambient-vignette {
+ position:absolute;
+ inset:0;
+ background:radial-gradient(ellipse at 52% 55%,transparent 33%,#060a082e 72%,#05070683 100%);
+}
+@keyframes ambient-glide {
+ from {transform:translate3d(-8%,-7%,0) scale(1);opacity:.62}
+ to {transform:translate3d(8%,3%,0) scale(1.13);opacity:1}
+}
+@keyframes ambient-wander {
+ from {transform:translate3d(4%,7%,0) scale(1.04);opacity:.73}
+ to {transform:translate3d(23%,-6%,0) scale(.92);opacity:.96}
+}
+@keyframes ambient-breathe {
+ from {transform:translate3d(-7%,3%,0) scale(1);opacity:.65}
+ to {transform:translate3d(8%,10%,0) scale(1.12);opacity:.95}
+}
+.ambient-lighting[data-animated="false"] .ambient-pool {animation:none;will-change:auto}
+.ambient-lighting[data-animated="false"] .ambient-plane,
+.ambient-lighting[data-animated="false"] .ambient-pointer {will-change:auto}
+@media(max-width:680px) {
+ .ambient-plane {inset:-10%}
+ .ambient-pool-emerald {width:125%;height:75%;left:12%;top:36%;opacity:.75}
+ .ambient-pool-jade {width:120%;height:70%;left:-52%;top:28%;opacity:.63}
+ .ambient-pool-sage {width:125%;height:54%;left:-10%;top:-14%;opacity:.65}
+ .ambient-pointer {width:150vw;height:70vh;background:radial-gradient(ellipse at center,#2796592b 0%,#1c6b4222 25%,#163c2710 48%,transparent 72%)}
+ .ambient-vignette {background:radial-gradient(ellipse at 50% 58%,transparent 32%,#060a0820 70%,#05070655 100%)}
+}
+@media(prefers-reduced-motion:reduce) {
+ .ambient-lighting * {animation:none!important;will-change:auto!important}
+}
+
+/* Keep the smallest credential labels readable over the changing glow. */
+.cert-card .muted {color:#c4d8cb;font-size:12px}

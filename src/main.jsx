@@ -6,6 +6,7 @@ import './styles.css';
 import './upgrade.css';
 import {LazyMotion, domAnimation, m} from 'motion/react';
 import Career from './timeline';
+import AmbientLighting from './ambient';
 const Labs=lazy(()=>import('./labs'));
 import {useMotionPreference,useScrollEffects,useTypedCommand,useCountUp} from './motion';
 
@@ -57,6 +58,7 @@ function App(){
  const heroMotion=motion.enabled?{initial:{opacity:0,y:18},animate:{opacity:1,y:0},transition:{duration:.65,ease:[.22,1,.36,1]}}:{};
  const copyEmail=async()=>{try{await navigator.clipboard.writeText(profile.email);setCopied(true);clearTimeout(timer.current);timer.current=setTimeout(()=>setCopied(false),2500);}catch{window.location.href='mailto:'+profile.email}};
  return <LazyMotion features={domAnimation} strict>
+ <AmbientLighting enabled={motion.enabled}/>
  <a className="skip" href="#main">Skip to content</a>
  <header className="header"><div className="nav shell">
   <a href="#top" className="brand" aria-label="Artham Nikhil home"><span className="brand-icon"><Terminal size={20}/></span><span>nikhil<span className="blue">.infra</span></span></a>

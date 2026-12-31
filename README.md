@@ -41,3 +41,7 @@ The site uses a fixed Obsidian & Emerald palette. Scroll reveals, number animati
 The CI/CD demonstration supports a successful release and a blocked security gate. The infrastructure provisioning demonstration generates example Terraform module interfaces from fixed sample requirements. Neither demo sends requests to external AI or cloud services or executes real infrastructure actions.
 
 The redesign uses Motion for the initial entrance, native CSS for ambient effects and responsive layouts, and IntersectionObserver/requestAnimationFrame for scroll effects. The lab is split into a separate Vite chunk; the operating system reduced-motion preference disables ornamental motion.
+
+### Ambient background lighting
+
+The fixed, decorative background uses layered emerald and jade gradients with slow drift, damped pointer-following movement on fine-pointer devices, and scroll parallax. It uses native CSS and a requestAnimationFrame loop that stops when movement settles. Touch screens retain ambient drift and scroll response; the system reduced-motion preference produces a static glow. No external images, rendering library or API is needed.
