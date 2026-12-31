@@ -17,7 +17,7 @@ npm run preview
 
 For a clean user-site link, the repository must be named `NikhilArtham.github.io`. In GitHub, go to **Settings → Pages → Build and deployment → Source → GitHub Actions**. The included workflow builds and publishes on pushes to `main`, or via **Actions → Deploy portfolio to GitHub Pages → Run workflow**.
 
-The intended URL is https://nikhilartham.github.io/ after the repository is renamed and Pages is enabled. Vite uses a relative base, so a project-site path is supported too.
+The portfolio is intended for https://nikhilartham.github.io/. Vite uses a relative base, so a project-site path is supported too.
 
 ## Updates
 
@@ -34,3 +34,10 @@ The public resume includes the contact information approved for publication. Cer
 
 The site uses a fixed Obsidian & Emerald palette. Scroll reveals, number animations, workflow pulses, and terminal typing respect the operating system's reduced-motion preference. Technology logos are bundled locally from Devicon; see `public/logos/LICENSE.txt` for attribution.
 
+
+
+## Interactive engineering lab
+
+The CI/CD demonstration supports a successful release and a blocked security gate. The infrastructure provisioning demonstration generates example Terraform module interfaces from fixed sample requirements. Neither demo sends requests to external AI or cloud services or executes real infrastructure actions.
+
+The redesign uses Motion for the initial entrance, native CSS for ambient effects and responsive layouts, and IntersectionObserver/requestAnimationFrame for scroll effects. The lab is split into a separate Vite chunk; the operating system reduced-motion preference disables ornamental motion.
