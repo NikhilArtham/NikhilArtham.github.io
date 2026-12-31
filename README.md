@@ -36,11 +36,7 @@ The site uses a fixed Obsidian & Emerald palette. Scroll reveals, number animati
 
 
 
-## Interactive engineering lab
-
-The CI/CD demonstration supports a successful release and a blocked security gate. The infrastructure provisioning demonstration generates example Terraform module interfaces from fixed sample requirements. Neither demo sends requests to external AI or cloud services or executes real infrastructure actions.
-
-The redesign uses Motion for the initial entrance, native CSS for ambient effects and responsive layouts, and IntersectionObserver/requestAnimationFrame for scroll effects. The lab is split into a separate Vite chunk; the operating system reduced-motion preference disables ornamental motion.
+The redesign uses Motion for the initial entrance, native CSS for ambient effects and responsive layouts, and IntersectionObserver/requestAnimationFrame for scroll effects. The operating system reduced-motion preference disables ornamental motion.
 
 ### Ambient background lighting
 

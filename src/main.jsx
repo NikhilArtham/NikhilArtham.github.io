@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef, lazy, Suspense} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, MapPin, Cloud, Terminal, Layers3, Workflow, Sparkles, ChartNoAxesCombined, Activity, ChevronDown, Check, CheckCircle2, Copy, Menu, X, GitBranch, Box, ShieldCheck, Code2, Cpu, Clock, Award, ExternalLink, CircleDot, Search, Server, Container, Network, Database, Wrench, Rocket, ClipboardCheck, Handshake, Trophy, Coins, GitPullRequest} from 'lucide-react';
 import {profile, projects, skillGroups, certs, awards} from './data';
@@ -7,11 +7,10 @@ import './upgrade.css';
 import {LazyMotion, domAnimation, m} from 'motion/react';
 import Career from './timeline';
 import AmbientLighting from './ambient';
-const Labs=lazy(()=>import('./labs'));
 import {useMotionPreference,useScrollEffects,useTypedCommand,useCountUp} from './motion';
 
 const icons = {cloud:Cloud, layers:Layers3, workflow:Workflow, sparkles:Sparkles, chart:ChartNoAxesCombined, activity:Activity, terminal:Terminal, server:Server, container:Container, shield:ShieldCheck, network:Network, database:Database, operations:Wrench, rocket:Rocket, clipboard:ClipboardCheck, handshake:Handshake};
-const nav = [['Impact','impact'],['Experience','experience'],['Skills','skills'],['Projects','projects'],['Lab','lab'],['Certifications','certifications'],['Awards','awards'],['About','about']];
+const nav = [['Impact','impact'],['Experience','experience'],['Skills','skills'],['Projects','projects'],['Certifications','certifications'],['Awards','awards'],['About','about']];
 const resume = import.meta.env.BASE_URL + 'Artham-Nikhil-Resume.pdf';
 const commands = [
   {cmd:'whoami', lines:[['name','Artham Nikhil'],['role','Cloud DevOps Engineer'],['location','Hyderabad, India']]},
@@ -113,7 +112,6 @@ function App(){
     <div className="project-detail" id={'detail-'+p.id} hidden={expanded!==p.id}><h4>Approach</h4><p>{p.details}</p><h4>Outcome</h4><strong>{p.outcome}</strong></div>
   </article>)}</div>
  </section>
- <Suspense fallback={<section id="lab" className="section shell"><p>Loading engineering lab…</p></section>}><Labs enabled={motion.enabled}/></Suspense>
  <section id="certifications" className="section shell">
   <SectionHeading overline="CREDENTIALS" title="Certifications" subtitle="Cloud architecture and infrastructure as code."/>
   <div className="cert-grid">{certs.map(c=><article className="cert-card" key={c.name}><div className="cert-mark">{c.mark==='AWS'?<Cloud size={25}/>:<Layers3 size={25}/>}<span>{c.mark}</span></div><div><span className="cert-issuer">{c.issuer}</span><h3>{c.name}</h3><span className="muted">{c.code}</span></div></article>)}</div>
