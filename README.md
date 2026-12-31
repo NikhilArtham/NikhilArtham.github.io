@@ -40,4 +40,8 @@ The redesign uses Motion for the initial entrance, native CSS for ambient effect
 
 ### Ambient background lighting
 
-The fixed, decorative background uses layered emerald and jade gradients with slow drift, damped pointer-following movement on fine-pointer devices, and scroll parallax. It uses native CSS and a requestAnimationFrame loop that stops when movement settles. Touch screens retain ambient drift and scroll response; the system reduced-motion preference produces a static glow. No external images, rendering library or API is needed.
+The fixed, decorative background uses layered emerald and jade gradients with slow drift and gentle breathing, independent of pointer and scrolling. It uses CSS-only animations; the system reduced-motion preference produces a static glow. No rendering library or API is needed.
+
+### Logo attribution
+
+The CMR Institute of Technology mark is sourced from the Hyderabad recruitment listing on [FacultyPlus](https://www.facultyplus.com/faculty-recruitment-2025-at-cmr-institute-of-technology-hyderabad/cmrit-logo-6/) and is used for identification alongside the education entry. The asset is locally optimized without changing the mark.

@@ -10,7 +10,7 @@ import AmbientLighting from './ambient';
 import {useMotionPreference,useScrollEffects,useTypedCommand,useCountUp} from './motion';
 
 const icons = {cloud:Cloud, layers:Layers3, workflow:Workflow, sparkles:Sparkles, chart:ChartNoAxesCombined, activity:Activity, terminal:Terminal, server:Server, container:Container, shield:ShieldCheck, network:Network, database:Database, operations:Wrench, rocket:Rocket, clipboard:ClipboardCheck, handshake:Handshake};
-const nav = [['Impact','impact'],['Experience','experience'],['Skills','skills'],['Projects','projects'],['Certifications','certifications'],['Awards','awards'],['About','about']];
+const nav = [['Impact','impact'],['Experience','experience'],['Skills','skills'],['Projects','projects']];
 const resume = import.meta.env.BASE_URL + 'Artham-Nikhil-Resume.pdf';
 const commands = [
   {cmd:'whoami', lines:[['name','Artham Nikhil'],['role','Cloud DevOps Engineer'],['location','Hyderabad, India']]},
@@ -63,7 +63,7 @@ function App(){
   <a href="#top" className="brand" aria-label="Artham Nikhil home"><span className="brand-icon"><Terminal size={20}/></span><span>nikhil<span className="blue">.infra</span></span></a>
   <nav id="main-nav" className={menu?'navlinks open':'navlinks'} aria-label="Main navigation">{nav.map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)} className={active===id?'active':''} aria-current={active===id?'location':undefined}>{label}</a>)}<a className="mobile-contact" aria-current={active==='contact'?'location':undefined} href="#contact" onClick={()=>setMenu(false)}>Contact</a></nav>
   <div className="header-actions">
-   <a className="nav-contact" aria-current={active==='contact'?'location':undefined} href="#contact">Let's connect <ArrowUpRight size={15}/></a>
+   <a className="nav-contact" aria-current={active==='contact'?'location':undefined} href="#contact">Contact <ArrowUpRight size={14}/></a>
   <button ref={menuButton} className="menu-button" aria-controls="main-nav" onClick={()=>setMenu(!menu)} aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu}>{menu?<X/>:<Menu/>}</button>
   </div>
  </div><div className="scroll-track" aria-hidden="true"><div ref={progressRef} className="scroll-progress"/></div></header>

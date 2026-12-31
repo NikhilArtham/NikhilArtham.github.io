@@ -34,7 +34,7 @@ export default function Career({enabled}){
      <article className="career-entry">
        <div className="career-marker"><Award size={20}/></div>
        <div className="career-date">2019 — 2023</div>
-       <div className="career-education"><h3>Bachelor of Technology</h3><p>CMR Institute of Technology</p></div>
+       <div className="career-education"><div className="company-icon education-logo"><img src={import.meta.env.BASE_URL+'logos/cmrit.webp'} alt="" width="240" height="202" loading="lazy" decoding="async"/></div><div><h3>Bachelor of Technology</h3><p>CMR Institute of Technology</p></div></div>
      </article>
    </div>
  </section>

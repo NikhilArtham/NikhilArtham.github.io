@@ -1,4 +1,4 @@
-/* Obsidian & Emerald atmospheric lighting — no canvas, images or dependencies. */
+/* Obsidian & Emerald: fixed, gently breathing light, independent of input. */
 body {background:var(--base)}
 .ambient-lighting {
  position:fixed;
@@ -9,16 +9,11 @@ body {background:var(--base)}
  user-select:none;
  contain:strict;
  isolation:isolate;
- background:radial-gradient(ellipse at 55% 105%,#10462e32,transparent 66%);
+ background:radial-gradient(ellipse at 55% 105%,#10462e26,transparent 66%);
 }
 main,.footer {position:relative;z-index:1}
 .hero::before {background:none}
-.ambient-plane {
- position:absolute;
- inset:-16%;
- transform:translate3d(0,0,0);
- will-change:transform;
-}
+.ambient-plane {position:absolute;inset:-16%}
 .ambient-pool {
  position:absolute;
  border-radius:50%;
@@ -27,55 +22,55 @@ main,.footer {position:relative;z-index:1}
 }
 .ambient-pool-emerald {
  width:88%;height:79%;left:31%;top:34%;
- background:radial-gradient(ellipse at 50% 50%,#2d9c6366 0%,#1b75454d 22%,#12472f29 48%,transparent 72%);
- animation:ambient-glide 20s cubic-bezier(.45,0,.55,1) infinite alternate;
+ background:radial-gradient(ellipse at 50% 50%,#2d9c6352 0%,#1b75453e 22%,#12472f25 48%,transparent 72%);
+ animation:ambient-glide 36s ease-in-out -9s infinite alternate;
 }
 .ambient-pool-jade {
  width:73%;height:83%;left:-20%;top:24%;
- background:radial-gradient(ellipse at 50% 50%,#16886e40 0%,#14624d2e 25%,#103b2e1a 48%,transparent 72%);
- animation:ambient-wander 26s cubic-bezier(.45,0,.55,1) infinite alternate;
+ background:radial-gradient(ellipse at 50% 50%,#16886e32 0%,#14624d25 25%,#103b2e16 48%,transparent 72%);
+ animation:ambient-wander 44s ease-in-out -14s infinite alternate;
 }
 .ambient-pool-sage {
  width:85%;height:65%;left:10%;top:-26%;
- background:radial-gradient(ellipse at 50% 50%,#7d95642e 0%,#315c3c20 25%,#23453312 45%,transparent 70%);
- animation:ambient-breathe 19s ease-in-out infinite alternate;
+ background:radial-gradient(ellipse at 50% 50%,#7d95642a 0%,#315c3c1c 25%,#23453310 45%,transparent 70%);
+ animation:ambient-breathe 28s ease-in-out -5s infinite alternate;
 }
-.ambient-pointer {
+.ambient-halo {
  position:absolute;
- left:0;top:0;
- width:clamp(520px,82vw,1140px);
- height:clamp(440px,90vh,810px);
+ left:57%;top:63%;
+ width:clamp(480px,78vw,1080px);
+ height:clamp(360px,80vh,740px);
  border-radius:50%;
- transform:translate3d(67vw,59vh,0) translate(-50%,-50%);
- will-change:transform;
- background:radial-gradient(ellipse at center,#40c67c3c 0%,#27965930 18%,#1a644321 38%,#163c2710 54%,transparent 72%);
+ transform:translate(-50%,-50%);
+ background:radial-gradient(ellipse at center,#40c67c30 0%,#27965925 18%,#1a64431a 38%,#163c270b 54%,transparent 72%);
+ animation:ambient-halo-breathe 32s ease-in-out -8s infinite alternate;
+ will-change:opacity;
 }
 .ambient-vignette {
- position:absolute;
- inset:0;
+ position:absolute;inset:0;
  background:radial-gradient(ellipse at 52% 55%,transparent 33%,#060a082e 72%,#05070683 100%);
 }
 @keyframes ambient-glide {
- from {transform:translate3d(-8%,-7%,0) scale(1);opacity:.62}
- to {transform:translate3d(8%,3%,0) scale(1.13);opacity:1}
+ from {transform:translate3d(-5%,-4%,0) scale(1);opacity:.72}
+ to {transform:translate3d(5%,3%,0) scale(1.07);opacity:.96}
 }
 @keyframes ambient-wander {
- from {transform:translate3d(4%,7%,0) scale(1.04);opacity:.73}
- to {transform:translate3d(23%,-6%,0) scale(.92);opacity:.96}
+ from {transform:translate3d(4%,4%,0) scale(1.02);opacity:.70}
+ to {transform:translate3d(11%,-4%,0) scale(.96);opacity:.90}
 }
 @keyframes ambient-breathe {
- from {transform:translate3d(-7%,3%,0) scale(1);opacity:.65}
- to {transform:translate3d(8%,10%,0) scale(1.12);opacity:.95}
+ from {transform:translate3d(-4%,2%,0) scale(1);opacity:.68}
+ to {transform:translate3d(5%,6%,0) scale(1.07);opacity:.90}
 }
-.ambient-lighting[data-animated="false"] .ambient-pool {animation:none;will-change:auto}
-.ambient-lighting[data-animated="false"] .ambient-plane,
-.ambient-lighting[data-animated="false"] .ambient-pointer {will-change:auto}
+@keyframes ambient-halo-breathe {from{opacity:.55}to{opacity:.88}}
+.ambient-lighting[data-animated="false"] .ambient-pool,
+.ambient-lighting[data-animated="false"] .ambient-halo {animation:none;will-change:auto}
 @media(max-width:680px) {
  .ambient-plane {inset:-10%}
  .ambient-pool-emerald {width:125%;height:75%;left:12%;top:36%;opacity:.75}
  .ambient-pool-jade {width:120%;height:70%;left:-52%;top:28%;opacity:.63}
  .ambient-pool-sage {width:125%;height:54%;left:-10%;top:-14%;opacity:.65}
- .ambient-pointer {width:150vw;height:70vh;background:radial-gradient(ellipse at center,#2796592b 0%,#1c6b4222 25%,#163c2710 48%,transparent 72%)}
+ .ambient-halo {width:150vw;height:70vh;left:57%;top:64%;background:radial-gradient(ellipse at center,#27965924 0%,#1c6b421c 25%,#163c270b 48%,transparent 72%)}
  .ambient-vignette {background:radial-gradient(ellipse at 50% 58%,transparent 32%,#060a0820 70%,#05070655 100%)}
 }
 @media(prefers-reduced-motion:reduce) {
