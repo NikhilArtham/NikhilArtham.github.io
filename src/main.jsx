@@ -25,6 +25,27 @@ const pipeline = [
 ];
 function Icon({name,size=22,...props}){const Component=icons[name]||Box;return <Component size={size} {...props}/>}
 
+// Keep ordinary anchor semantics as a fallback, without adding fragments on internal navigation.
+function cleanPortfolioUrl(){
+ const url=new URL(window.location.href);
+ url.hash='';
+ // ChatGPT and other campaigns can append UTM tracking parameters to shared links.
+ for(const key of [...url.searchParams.keys()])if(key.toLowerCase().startsWith('utm_'))url.searchParams.delete(key);
+ const clean=url.pathname+url.search;
+ if(clean!==window.location.pathname+window.location.search+window.location.hash)window.history.replaceState(window.history.state,'',clean);
+}
+function scrollToSection(id,behavior,moveFocus=false){
+ const section=document.getElementById(id);
+ if(!section)return false;
+ if(moveFocus){
+   if(!section.hasAttribute('tabindex'))section.setAttribute('tabindex','-1');
+   section.focus({preventScroll:true});
+ }
+ if(id==='top')window.scrollTo({top:0,behavior});
+ else section.scrollIntoView({block:'start',behavior});
+ return true;
+}
+
 function MetricValue({value,enabled}){
  const [ref,display]=useCountUp(value,enabled);
  return <strong ref={ref} className="counter-value"><span className="sr-only">{value}</span><span aria-hidden="true">{display}</span></strong>
@@ -36,6 +57,27 @@ function App(){
  const progressRef=useScrollEffects(motion.enabled);
  const typed=useTypedCommand(commands[command].cmd,motion.enabled);
  const menuButton=useRef(null);
+ // Retain old shared section links: visit the target before keeping the address clean.
+ useEffect(()=>{
+   const applyLocation=()=>{
+     let id=window.location.hash.slice(1);
+     try{id=decodeURIComponent(id)}catch{}
+     cleanPortfolioUrl();
+     if(id)scrollToSection(id,'instant');
+   };
+   const frame=requestAnimationFrame(applyLocation);
+   window.addEventListener('hashchange',applyLocation);
+   return ()=>{cancelAnimationFrame(frame);window.removeEventListener('hashchange',applyLocation)};
+ },[]);
+ const navigateSection=event=>{
+   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const id=event.currentTarget.hash.slice(1);
+   if(!document.getElementById(id))return;
+   event.preventDefault();
+   setMenu(false);
+   cleanPortfolioUrl();
+   scrollToSection(id,motion.enabled?'smooth':'instant',true);
+ };
  useEffect(()=>{
    let frame=0;
    const update=()=>{
@@ -58,12 +100,12 @@ function App(){
  const copyEmail=async()=>{try{await navigator.clipboard.writeText(profile.email);setCopied(true);clearTimeout(timer.current);timer.current=setTimeout(()=>setCopied(false),2500);}catch{window.location.href='mailto:'+profile.email}};
  return <LazyMotion features={domAnimation} strict>
  <AmbientLighting enabled={motion.enabled}/>
- <a className="skip" href="#main">Skip to content</a>
+ <a className="skip" href="#main" onClick={navigateSection}>Skip to content</a>
  <header className="header"><div className="nav shell">
-  <a href="#top" className="brand" aria-label="Artham Nikhil home"><span className="brand-icon"><Terminal size={20}/></span><span>nikhil<span className="blue">.infra</span></span></a>
-  <nav id="main-nav" className={menu?'navlinks open':'navlinks'} aria-label="Main navigation">{nav.map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)} className={active===id?'active':''} aria-current={active===id?'location':undefined}>{label}</a>)}<a className="mobile-contact" aria-current={active==='contact'?'location':undefined} href="#contact" onClick={()=>setMenu(false)}>Contact</a></nav>
+  <a href="#top" onClick={navigateSection} className="brand" aria-label="nikhil.infra — Artham Nikhil home"><span className="brand-icon"><Terminal size={20}/></span><span>nikhil<span className="blue">.infra</span></span></a>
+  <nav id="main-nav" className={menu?'navlinks open':'navlinks'} aria-label="Main navigation">{nav.map(([label,id])=><a key={id} href={'#'+id} onClick={navigateSection} className={active===id?'active':''} aria-current={active===id?'location':undefined}>{label}</a>)}<a className="mobile-contact" aria-current={active==='contact'?'location':undefined} href="#contact" onClick={navigateSection}>Contact</a></nav>
   <div className="header-actions">
-   <a className="nav-contact" aria-current={active==='contact'?'location':undefined} href="#contact">Contact <ArrowUpRight size={14}/></a>
+   <a className="nav-contact" aria-current={active==='contact'?'location':undefined} href="#contact" onClick={navigateSection}>Contact <ArrowUpRight size={14}/></a>
   <button ref={menuButton} className="menu-button" aria-controls="main-nav" onClick={()=>setMenu(!menu)} aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu}>{menu?<X/>:<Menu/>}</button>
   </div>
  </div><div className="scroll-track" aria-hidden="true"><div ref={progressRef} className="scroll-progress"/></div></header>
@@ -73,7 +115,7 @@ function App(){
     <div className="eyebrow"><span className="status-dot"/> CLOUD &amp; DEVOPS ENGINEER</div>
     <h1>Building reliable<br className="desktop-break"/> cloud <span>infrastructure.</span></h1>
     <p className="intro">I'm <strong>Artham Nikhil</strong> — an AWS Cloud &amp; DevOps Engineer at Accenture, specializing in Terraform, CI/CD, DevSecOps and AI-driven infrastructure automation.</p>
-    <div className="hero-actions"><a href="#projects" className="button primary">Explore my work <ArrowRight size={18}/></a><a href={resume} download className="button secondary"><Download size={17}/> Resume</a></div>
+    <div className="hero-actions"><a href="#projects" onClick={navigateSection} className="button primary">Explore my work <ArrowRight size={18}/></a><a href={resume} download className="button secondary"><Download size={17}/> Resume</a></div>
     <div className="hero-meta"><span><MapPin size={16}/> Hyderabad, India</span><span className="meta-divider"/><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a><a href={'mailto:'+profile.email} aria-label="Email"><Mail size={19}/></a></div>
   </m.div>
   <m.div className="hero-visual" {...heroMotion} transition={motion.enabled?{duration:.75,delay:.14,ease:[.22,1,.36,1]}:undefined}>
@@ -124,7 +166,7 @@ function App(){
  <section id="contact" className="section shell contact"><div className="contact-box"><div className="contact-copy"><div className="eyebrow"><span className="status-dot"/> GET IN TOUCH</div><h2>Let's build something<br/><span className="blue">that scales.</span></h2><p>Let's talk cloud infrastructure, automation, and engineering opportunities.</p><div className="hero-actions"><a href={'mailto:'+profile.email} className="button primary"><Mail size={17}/> Get in touch <ArrowUpRight size={16}/></a><button className="button secondary" onClick={copyEmail}>{copied?<Check size={17}/>:<Copy size={17}/>} {copied?'Email copied':'Copy email'}</button></div><a className="contact-email" href={'mailto:'+profile.email}>{profile.email}</a></div>
   <div className="contact-links"><a href={profile.github} target="_blank" rel="noreferrer"><Github/><div><strong>GitHub</strong><small>@NikhilArtham</small></div><ArrowUpRight size={18}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin/><div><strong>LinkedIn</strong><small>Artham Nikhil</small></div><ArrowUpRight size={18}/></a><a href={resume} download><Download/><div><strong>Resume</strong><small>Download PDF</small></div><ArrowDown size={18}/></a></div></div></section>
  </main>
- <footer className="shell footer"><a href="#top" className="brand"><span className="brand-icon"><Terminal size={18}/></span>nikhil<span className="blue">.infra</span></a><span>© {new Date().getFullYear()} Artham Nikhil</span><a href="#top">Back to top ↑</a></footer>
+ <footer className="shell footer"><a href="#top" onClick={navigateSection} className="brand"><span className="brand-icon"><Terminal size={18}/></span>nikhil<span className="blue">.infra</span></a><span>© {new Date().getFullYear()} Artham Nikhil</span><a href="#top" onClick={navigateSection}>Back to top ↑</a></footer>
  </LazyMotion>;
 }
 function AwardsSection(){
