@@ -1,0 +1,109 @@
+/* Graphite & Emerald — restrained, neutral surfaces and accessible accents. */
+:root {
+  --base:#0C1011; --surface:#181F20; --panel:#1D2526; --border:#303B3A;
+  --muted:#A6B0B1; --blue:#56C6A2; --electric:#56C6A2;
+  --tone-07101f:var(--base); --tone-0c172a:var(--surface); --tone-101d33:var(--panel);
+  --tone-1e304a:var(--border); --tone-93a5c1:var(--muted); --tone-e9effc:#F0F4F2;
+  --action-fg:#0C1011;
+  color:#F0F4F2;
+}
+html,body {background:var(--base)}
+body .ambient-lighting {background:none;opacity:.28}
+body .ambient-lighting .ambient-pool,body .ambient-lighting .ambient-halo {animation-duration:56s}
+.hero::before {background:none}
+.header {background:#131A1BEF;border-color:#303B3A;box-shadow:0 8px 24px #0003}
+.header:hover {transform:none;border-color:#414F4E}
+.header .navlinks a {color:#B8C3C2}
+.header .navlinks a.active,.header .navlinks a:hover {background:#253732;color:#83D9BD}
+.header .nav-contact,.header .brand-icon,.menu-button {background:#202D2A;border-color:#3D5250;color:#BDEBDD}
+.hero {gap:52px;padding:66px 0 42px}
+.hero h1 {font-size:clamp(48px,5.7vw,76px);letter-spacing:-.065em;color:#F0F4F2;max-width:none}
+.hero h1 span {background:none;-webkit-text-fill-color:#56C6A2;color:#56C6A2}
+.availability {display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:600;color:#8CD9BF;margin-bottom:15px}
+.availability .status-dot {background:#56C6A2;box-shadow:none}
+.hero-role {color:#E0E8E6;font-size:clamp(22px,2.8vw,30px);font-weight:650;letter-spacing:-.035em;line-height:1.3;margin-top:8px}
+.hero-tagline {color:#9BCFBF;font-size:clamp(15px,1.65vw,19px);line-height:1.5;margin-top:10px}
+.hero .intro {color:#ACB8B7;font-size:15px;line-height:1.75;margin-top:18px;max-width:55ch}
+.hero-credentials {display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+.hero-credentials a {display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:#181F20;color:#D0DBD8;font-size:12px;line-height:1.4;border-radius:6px;padding:7px 10px}
+.hero-credentials a svg {color:#80CFB5}
+.hero-credentials a:hover {border-color:#56C6A2;color:#F0F4F2}
+.primary,.primary:hover {background:#56C6A2;color:#0C1011;box-shadow:none}
+.primary:hover {background:#7BD6B9}
+.secondary,.secondary:hover {background:#181F20;color:#EDF3F1;border-color:#394645}
+.secondary:hover {border-color:#718884}
+.hero-meta {color:#A8B4B3}
+.hero-meta a {background:#181F20;border-color:#303B3A;color:#C1CECB}
+.infra-canvas,.terminal-panel {background:#141B1C;border:1px solid #303B3A;box-shadow:none}
+.canvas-glow {opacity:.13}
+.canvas-grid {opacity:.65}
+.cloud-core,.pipe,.terminal-controls button {background:#1C2526;border-color:#344341;color:#C6D4D1;box-shadow:none}
+.cloud-core {color:#84D4B9}
+.pipe.selected,.pipe:hover,.terminal-controls button.selected {background:#1E3430;border-color:#4D8977;color:#B8E9D9;box-shadow:none}
+.pipeline-detail,.terminal-lines,.terminal-header {color:#AAB8B6}
+.terminal-header {background:#1B2425;border-color:#303B3A}
+.terminal-lines div>span,.terminal-prompt>span:first-child {color:#83CFB6}
+.terminal-controls button:hover {border-color:#56C6A2}
+.cursor {background:#56C6A2}
+.section-heading p,.about-text p {color:#ACB8B7}
+.section-heading h2,.section h2 {color:#F0F4F2}
+.section {padding-top:72px}
+.impact-section {padding-top:26px}
+.metrics {grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.metric,.metric:nth-child(n),.metric-0.metric,.metric-1.metric {
+  grid-column:span 2;background:#181F20;border:1px solid #303B3A;box-shadow:none;
+  padding:20px;min-height:126px;border-radius:12px
+}
+.metric-0.metric,.metric-1.metric {grid-column:span 3;min-height:145px;background:#1B2424;border-color:#3A4B48}
+.metric::before {display:none}
+.metric:hover,.metric-0.metric:hover,.metric-1.metric:hover {background:#202B2B;border-color:#4C7770;transform:none;box-shadow:none}
+.metric strong,.metric-0 strong,.metric-1 strong {color:#83D8BB;font-size:clamp(30px,3vw,42px)}
+.metric-0 strong,.metric-1 strong {font-size:clamp(39px,4vw,53px)}
+.metric>span {color:#E8EEEE}
+.metric small {color:#ACB8B7}
+.metric-value .metric-icon,.metric-0 .metric-icon,.metric-1 .metric-icon {background:#253230;border-color:#364B45;color:#8CD7BF}
+.experience-card,.career-education,.experience-item,.ecosystem,.core-tech,.skill-card,.skill-catalog-toggle,.project-card,.project-card.featured,.cert-card,.award-card,.contact-box {
+  background:#181F20;border-color:#303B3A;box-shadow:none
+}
+.experience-item,.core-tech,.skill-card {background:#1D2626}
+.experience-item h4,.project-card h3,.cert-card h3,.award-card h3,.core-tech strong {color:#EDF3F1}
+.experience-item p,.project-card p,.award-card p,.cert-card .muted,.career-education p {color:#B0BCBA}
+.experience-item>svg,.ecosystem-core,.project-icon,.project-metric,.heading-dot,.blue,.cert-issuer {color:#83D8BB}
+.experience-card .date-pill,.career-marker,.ecosystem-core,.project-icon,.cert-mark {background:#253230;border-color:#3A4D48;box-shadow:none}
+.core-tech:hover,.core-tech.selected,.skill-catalog-toggle:hover {background:#263532;border-color:#4D8977}
+.project-card.featured {border-color:#4B786B}
+.project-card:hover {border-color:#4B786B;box-shadow:none;transform:none}
+.project-top>span {color:#A6B8B3}
+.project-card .mini-flow {background:#121818;border:1px solid #303B3A}
+.mini-flow span,.tags span {background:#212B2B;border-color:#384744;color:#CBD7D4}
+.mini-flow svg {color:#83D8BB}
+.detail-button {color:#A4E2CC;border-color:#303B3A}
+.project-detail {background:#121818;border-color:#303B3A}
+.project-detail h4 {color:#E5ECEA}
+.project-detail strong {color:#83D8BB}
+.award-card:hover {box-shadow:none;transform:none}
+.award-card::after {display:none}
+.award-category,.award-icon {color:#D3BB8A}
+.contact-box .contact-links a {background:#202A2A;border-color:#364744;color:#E4EEEA}
+.contact-box .contact-links a:hover {border-color:#56C6A2}
+.contact-box .contact-links small {color:#A6B0B1}
+.status-dot {box-shadow:none}
+@media(max-width:900px){
+  .hero {grid-template-columns:1fr;gap:28px;padding:42px 0 28px}
+  .hero h1 {font-size:clamp(44px,8vw,66px)}
+  .section {padding-top:54px}
+  .impact-section {padding-top:22px}
+  .metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric,.metric:nth-child(n),.metric-0.metric,.metric-1.metric {grid-column:span 1;min-height:126px;padding:15px}
+  .metric-0 strong,.metric-1 strong {font-size:clamp(30px,5vw,42px)}
+}
+@media(max-width:760px){
+  .header .navlinks {background:#181F20;border-color:#303B3A}
+  .hero h1 {font-size:clamp(42px,10vw,56px)}
+  .hero {padding-top:38px}
+  .hero-role {font-size:23px}
+  .hero-credentials a {font-size:11px;padding:7px 8px}
+  .metric,.metric:nth-child(n),.metric-0.metric,.metric-1.metric {padding:12px;min-height:128px}
+  .metric strong {font-size:30px}
+}
+@media(max-width:360px){.hero h1{font-size:38px}.metric strong,.metric-0 strong,.metric-1 strong{font-size:27px}}

@@ -10,16 +10,16 @@ export const profile = {
 
 export const projects = [
   {
-    id:'agent', category:'AI & Infrastructure', title:'AI-assisted infrastructure provisioning',
+    id:'agent', challenge:"Manual infrastructure provisioning required repeated configuration and validation across AWS environments.", category:'AI & Infrastructure', title:'AI-assisted infrastructure provisioning',
     description:'An architecture-to-infrastructure workflow that translates requirements into validated, reusable Terraform and CloudFormation configurations.',
-    metric:'~60% less manual effort', tags:['Terraform','AWS','Kiro','REST APIs'],
+    metric:'~60% estimated manual effort reduction', tags:['Terraform','AWS','Kiro','REST APIs'],
     steps:['Requirements','AI orchestration','Golden modules','Validation'],
     details:'Integrated helper scripts and REST APIs to coordinate validation, configuration and orchestration. The workflow applies standardized modules and automated validation, reducing manual provisioning effort by an estimated 60%.',
     outcome:'Used across 10+ AWS environments, with estimated manual effort savings of 60%.',
     icon:'sparkles'
   },
   {
-    id:'modules', category:'Infrastructure as Code', title:'Reusable Terraform golden modules',
+    id:'modules', challenge:"Infrastructure needed consistent, reusable patterns across services and multiple AWS environments.", category:'Infrastructure as Code', title:'Reusable Terraform golden modules',
     description:'Designed standardized infrastructure modules and architecture-driven templates to deliver consistent, maintainable AWS environments.',
     metric:'25 AWS services covered', tags:['Terraform','AWS','Golden modules'], steps:['Architecture','Module selection','Plan','Deploy'],
     details:'Developed 10+ reusable Terraform golden modules and standardized templates covering 25 AWS services, from compute and networking to security, storage, data and application integration. Managed infrastructure across 30+ AWS accounts and environments.',
@@ -27,7 +27,7 @@ export const projects = [
     icon:'layers'
   },
   {
-    id:'delivery', category:'Continuous Delivery', title:'Enterprise CI/CD automation',
+    id:'delivery', challenge:"Infrastructure, database and application releases required coordinated delivery across development, QA and production.", category:'Continuous Delivery', title:'Enterprise CI/CD automation',
     description:'Automated database releases, Amazon MWAA DAG synchronization and application deployments across development, QA and production.',
     metric:'20+ CI/CD pipelines', tags:['Jenkins','GitHub Actions','MWAA','SQL'],
     steps:['Commit','Build & checks','Deploy','Monitor'],
@@ -36,7 +36,7 @@ export const projects = [
     icon:'workflow'
   },
   {
-    id:'cost', category:'Cloud Operations', title:'Intelligent resource scheduling',
+    id:'cost', challenge:"Idle non-production resources incurred unnecessary runtime costs.", category:'Cloud Operations', title:'Intelligent resource scheduling',
     description:'Automated scheduled start and stop of non-production AWS resources to minimize idle infrastructure costs.',
     metric:'~$500 / month saved', tags:['Ansible','AWS','Automation'],
     steps:['Schedule','Playbook','Resource state','Savings'],
@@ -45,7 +45,7 @@ export const projects = [
     icon:'chart'
   },
   {
-    id:'security', category:'DevSecOps', title:'AWS security & vulnerability remediation',
+    id:'security', challenge:"AWS services and configuration baselines contained security findings that required remediation.", category:'DevSecOps', title:'AWS security & vulnerability remediation',
     description:'Strengthened AWS infrastructure security by remediating findings across services and configuration baselines.',
     metric:'300+ vulnerabilities remediated', tags:['AWS','IAM','Security Hub','S3','ECS','Redshift'],
     steps:['Assess','Prioritize','Remediate','Validate'],
@@ -54,7 +54,7 @@ export const projects = [
     icon:'shield'
   },
   {
-    id:'migration', category:'Platform Engineering', title:'GitHub Cloud repository migration',
+    id:'migration', challenge:"Repositories needed to transition to GitHub Cloud while maintaining governance and coordination across teams.", category:'Platform Engineering', title:'GitHub Cloud repository migration',
     description:'Supported the transition of repositories from GitHub Enterprise to GitHub Cloud and coordinated governance activities.',
     metric:'30+ repositories migrated', tags:['GitHub Enterprise','GitHub Cloud','Git','Governance'],
     steps:['Plan','Coordinate','Migrate','Verify'],

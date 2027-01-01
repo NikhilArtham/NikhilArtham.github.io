@@ -4,13 +4,14 @@ import {ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, M
 import {profile, projects, skillGroups, certs, awards} from './data';
 import './styles.css';
 import './upgrade.css';
+import './graphite.css';
 import {LazyMotion, domAnimation, m} from 'motion/react';
 import Career from './timeline';
 import AmbientLighting from './ambient';
 import {useMotionPreference,useScrollEffects,useTypedCommand,useCountUp} from './motion';
 
 const icons = {cloud:Cloud, layers:Layers3, workflow:Workflow, sparkles:Sparkles, chart:ChartNoAxesCombined, activity:Activity, terminal:Terminal, server:Server, container:Container, shield:ShieldCheck, network:Network, database:Database, operations:Wrench, rocket:Rocket, clipboard:ClipboardCheck, handshake:Handshake};
-const nav = [['Impact','impact'],['Experience','experience'],['Skills','skills'],['Projects','projects']];
+const nav = [['Impact','impact'],['Projects','projects'],['Experience','experience'],['Skills','skills']];
 const resume = import.meta.env.BASE_URL + 'Artham-Nikhil-Resume.pdf';
 const commands = [
   {cmd:'whoami', lines:[['name','Artham Nikhil'],['role','Cloud DevOps Engineer'],['location','Hyderabad, India']]},
@@ -112,10 +113,13 @@ function App(){
  <main id="main" tabIndex={-1}>
  <section id="top" className="hero shell">
   <m.div className="hero-copy" {...heroMotion}>
-    <div className="eyebrow"><span className="status-dot"/> CLOUD &amp; DEVOPS ENGINEER</div>
-    <h1>Building reliable<br className="desktop-break"/> cloud <span>infrastructure.</span></h1>
-    <p className="intro">I'm <strong>Artham Nikhil</strong> — an AWS Cloud &amp; DevOps Engineer at Accenture, specializing in Terraform, CI/CD, DevSecOps and AI-driven infrastructure automation.</p>
-    <div className="hero-actions"><a href="#projects" onClick={navigateSection} className="button primary">Explore my work <ArrowRight size={18}/></a><a href={resume} download className="button secondary"><Download size={17}/> Resume</a></div>
+    <div className="availability"><span className="status-dot" aria-hidden="true"/> Open to opportunities</div>
+    <h1>Artham Nikhil<span>.</span></h1>
+    <p className="hero-role">Cloud &amp; DevOps Engineer</p>
+    <p className="hero-tagline">Automating infrastructure. Engineering reliability.</p>
+    <p className="intro">At Accenture since February 2024, I build and manage AWS infrastructure, reusable Terraform modules, CI/CD pipelines and AI-assisted provisioning workflows for enterprise environments.</p>
+    <div className="hero-credentials"><a href="#certifications" onClick={navigateSection}><ShieldCheck size={15}/> AWS Certified</a><a href="#certifications" onClick={navigateSection}><Layers3 size={15}/> Terraform Certified</a></div>
+    <div className="hero-actions"><a href="#projects" onClick={navigateSection} className="button primary">View enterprise projects <ArrowRight size={18}/></a><a href={resume} download className="button secondary"><Download size={17}/> Resume</a></div>
     <div className="hero-meta"><span><MapPin size={16}/> Hyderabad, India</span><span className="meta-divider"/><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a><a href={'mailto:'+profile.email} aria-label="Email"><Mail size={19}/></a></div>
   </m.div>
   <m.div className="hero-visual" {...heroMotion} transition={motion.enabled?{duration:.75,delay:.14,ease:[.22,1,.36,1]}:undefined}>
@@ -138,12 +142,10 @@ function App(){
  <section id="impact" className="section shell impact-section">
  <div className="section-heading"><h2>Engineering impact<span className="heading-dot">.</span></h2><p>Production-scale infrastructure, automation and cloud operations.</p></div>
  <div className="metrics">
-  {[['300+','Vulnerabilities remediated','AWS security & DevSecOps',ShieldCheck],['~60%','Manual effort reduced','AI-assisted provisioning',Sparkles],['30+','AWS accounts & environments','Infrastructure management',Cloud],['25','AWS services covered','10+ reusable Terraform golden modules',Layers3],['20+','CI/CD pipelines','Jenkins & GitHub Actions',Workflow],['9–10','Enterprise applications managed','Up to 5 released to production weekly',Box],['30+','Repositories migrated','GitHub Enterprise to Cloud',GitPullRequest],['~$500','Monthly cost savings','Resource scheduling',Coins]].map(([n,label,detail,I],i)=><div className={'metric metric-'+i} key={label}><div className="metric-value"><MetricValue value={n} enabled={motion.enabled}/><span className="metric-icon"><I size={19} aria-hidden="true"/></span></div><span>{label}</span><small>{detail}</small></div>)}
+  {[['300+','Vulnerabilities remediated','AWS security & DevSecOps',ShieldCheck],['~60%','Manual effort reduced (estimated)','AI-assisted provisioning',Sparkles],['30+','AWS accounts & environments','Infrastructure management',Cloud],['25','AWS services covered','10+ reusable Terraform golden modules',Layers3],['20+','CI/CD pipelines','Jenkins & GitHub Actions',Workflow],['9–10','Enterprise applications managed','Up to 5 released to production weekly',Box],['30+','Repositories migrated','GitHub Enterprise to Cloud',GitPullRequest],['~$500','Monthly cost savings','Resource scheduling',Coins]].map(([n,label,detail,I],i)=><div className={'metric metric-'+i} key={label}><div className="metric-value"><MetricValue value={n} enabled={motion.enabled}/><span className="metric-icon"><I size={19} aria-hidden="true"/></span></div><span>{label}</span><small>{detail}</small></div>)}
  </div></section>
- <Career enabled={motion.enabled}/>
- <SkillsSection/>
  <section id="projects" className="section shell">
-  <SectionHeading title="Engineering in practice." subtitle="A selection of professional initiatives and their impact. Public summaries, not proprietary source code."/>
+  <SectionHeading title="Enterprise case studies" subtitle="Selected initiatives delivered at Accenture, with public summaries of my contribution and results."/>
   <div className="projects-grid">{projects.map((p,i)=><article className={'project-card '+(i===0?'featured':'')} key={p.id}>
     <div className="project-top"><div className="project-icon"><Icon name={p.icon}/></div><span>{p.category}</span></div>
     <h3>{p.title}</h3><p>{p.description}</p>
@@ -151,9 +153,11 @@ function App(){
     <div className="project-metric"><CheckCircle2 size={17}/>{p.metric}</div>
     <div className="tags">{p.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
     <button className="detail-button" onClick={()=>setExpanded(expanded===p.id?null:p.id)} aria-expanded={expanded===p.id} aria-controls={'detail-'+p.id}>{expanded===p.id?'Hide details':'View case study'}<ChevronDown size={16} className={expanded===p.id?'rotated':''}/></button>
-    <div className="project-detail" id={'detail-'+p.id} hidden={expanded!==p.id}><h4>Approach</h4><p>{p.details}</p><h4>Outcome</h4><strong>{p.outcome}</strong></div>
+    <div className="project-detail" id={'detail-'+p.id} hidden={expanded!==p.id}><h4>Challenge</h4><p>{p.challenge}</p><h4>My contribution &amp; approach</h4><p>{p.details}</p><h4>Outcome</h4><strong>{p.outcome}</strong></div>
   </article>)}</div>
  </section>
+ <Career enabled={motion.enabled}/>
+ <SkillsSection/>
  <section id="certifications" className="section shell">
   <SectionHeading overline="CREDENTIALS" title="Certifications" subtitle="Cloud architecture and infrastructure as code."/>
   <div className="cert-grid">{certs.map(c=><article className="cert-card" key={c.name}><div className="cert-mark">{c.mark==='AWS'?<Cloud size={25}/>:<Layers3 size={25}/>}<span>{c.mark}</span></div><div><span className="cert-issuer">{c.issuer}</span><h3>{c.name}</h3><span className="muted">{c.code}</span></div></article>)}</div>
@@ -163,23 +167,16 @@ function App(){
   <div><div className="eyebrow"><span/> ABOUT ME</div><h2>Automation first.<br/>Reliability always.</h2></div>
   <div className="about-text"><p>I specialize in AWS infrastructure, Infrastructure as Code, and CI/CD. I build reusable modules and architecture-driven workflows that make provisioning more consistent, reduce manual work, and help teams deliver confidently.</p><p>At Accenture since February 2024, I support a US healthcare client across development, QA and production, combining Terraform, CI/CD, cloud security, monitoring and AI-assisted automation.</p></div>
  </section>
- <section id="contact" className="section shell contact"><div className="contact-box"><div className="contact-copy"><div className="eyebrow"><span className="status-dot"/> GET IN TOUCH</div><h2>Let's build something<br/><span className="blue">that scales.</span></h2><p>Let's talk cloud infrastructure, automation, and engineering opportunities.</p><div className="hero-actions"><a href={'mailto:'+profile.email} className="button primary"><Mail size={17}/> Get in touch <ArrowUpRight size={16}/></a><button className="button secondary" onClick={copyEmail}>{copied?<Check size={17}/>:<Copy size={17}/>} {copied?'Email copied':'Copy email'}</button></div><a className="contact-email" href={'mailto:'+profile.email}>{profile.email}</a></div>
+ <section id="contact" className="section shell contact"><div className="contact-box"><div className="contact-copy"><div className="eyebrow"><span className="status-dot"/> GET IN TOUCH</div><h2>Let's connect.</h2><p>Open to Cloud &amp; DevOps Engineering opportunities. Let's talk about reliable infrastructure, delivery and automation.</p><div className="hero-actions"><a href={'mailto:'+profile.email} className="button primary"><Mail size={17}/> Get in touch <ArrowUpRight size={16}/></a><button className="button secondary" onClick={copyEmail}>{copied?<Check size={17}/>:<Copy size={17}/>} {copied?'Email copied':'Copy email'}</button></div><a className="contact-email" href={'mailto:'+profile.email}>{profile.email}</a></div>
   <div className="contact-links"><a href={profile.github} target="_blank" rel="noreferrer"><Github/><div><strong>GitHub</strong><small>@NikhilArtham</small></div><ArrowUpRight size={18}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin/><div><strong>LinkedIn</strong><small>Artham Nikhil</small></div><ArrowUpRight size={18}/></a><a href={resume} download><Download/><div><strong>Resume</strong><small>Download PDF</small></div><ArrowDown size={18}/></a></div></div></section>
  </main>
  <footer className="shell footer"><a href="#top" onClick={navigateSection} className="brand"><span className="brand-icon"><Terminal size={18}/></span>nikhil<span className="blue">.infra</span></a><span>© {new Date().getFullYear()} Artham Nikhil</span><a href="#top" onClick={navigateSection}>Back to top ↑</a></footer>
  </LazyMotion>;
 }
 function AwardsSection(){
- const groups=['All recognitions','Delivery & automation','Team & workflows'];
- const [filter,setFilter]=useState(groups[0]);
- const visible=awards.filter(a=>filter===groups[0]||a.group===filter);
  return <section id="awards" className="section shell">
-  <div className="award-heading">
-    <SectionHeading overline="RECOGNITION" title="Awards & recognition" subtitle="Recognized at Accenture for engineering impact, innovation and team collaboration."/>
-    <span className="award-title-icon" aria-hidden="true"><Trophy size={29} strokeWidth={1.6}/></span>
-  </div>
-  <div className="award-toolbar"><div className="award-filters" role="group" aria-label="Filter awards">{groups.map(group=><button key={group} type="button" onClick={()=>setFilter(group)} aria-pressed={filter===group} className={filter===group?'selected':''}>{group}</button>)}</div><span className="award-count" role="status">{visible.length} {visible.length===1?'recognition':'recognitions'}</span></div>
-  <div className="award-grid">{visible.map(a=><article className="award-card" key={a.name}>
+  <SectionHeading title="Awards & recognition" subtitle="Recognized at Accenture for engineering impact, innovation and team collaboration."/>
+  <div className="award-grid">{awards.map(a=><article className="award-card" key={a.name}>
     <div className="award-card-top"><span className="award-icon"><Icon name={a.icon} size={26} strokeWidth={1.7} aria-hidden="true"/></span><span className="award-issuer"><Award size={14} aria-hidden="true"/> Accenture</span></div>
     <h3>{a.name}</h3><p>{a.description}</p>
     <div className="award-category"><span className="award-category-dot" aria-hidden="true"/>{a.category}</div>
